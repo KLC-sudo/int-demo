@@ -84,18 +84,25 @@
     .alumni-seeker { position: relative; flex: 1; height: 12px; border: 2px solid #1C1B20; background: #FFFFFF; overflow: hidden; cursor: pointer; }
     .alumni-seeker-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #180D63; }
 
-    /* Orbit */
-    .orbit-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto; }
+    /* Orbit — square stage, circle boxes with definite height so content can never stretch them */
+    .orbit-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto; container-type: inline-size; }
     .orbit-ring { position: absolute; inset: 0; border: 2px solid #1C1B20; border-radius: 9999px; }
     .orbit-dash { position: absolute; inset: 13%; border: 1px dashed #787582; border-radius: 9999px; pointer-events: none; }
-    .orbit-orb { position: absolute; width: 22%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8%; border: 2px solid #1C1B20; border-radius: 9999px; cursor: pointer; z-index: 10; transition: opacity 200ms ease, filter 150ms ease; }
+    .orbit-orb { position: absolute; width: 22%; height: 22%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6%; border: 2px solid #1C1B20; border-radius: 9999px; overflow: hidden; cursor: pointer; z-index: 10; transition: opacity 200ms ease, filter 150ms ease; }
     .orbit-orb:hover { filter: brightness(1.05); outline: 3px solid #180D63; outline-offset: 2px; }
     .orbit-orb.is-dim { opacity: 0.3; }
-    .orbit-label { font-family: 'Instrument Sans', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.2; }
-    .orbit-name { font-family: 'Wix Madefor Display', sans-serif; font-size: 10px; font-weight: 600; line-height: 1.2; margin-top: 2px; color: #1C1B20; }
-    @media (min-width: 640px) { .orbit-label { font-size: 11px; } .orbit-name { font-size: 12px; } }
-    .orbit-core { position: absolute; left: 50%; top: 50%; width: 60%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); z-index: 20; }
-    .orbit-loader { position: absolute; left: 50%; top: 50%; width: 68%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); pointer-events: none; }
+    .orbit-label { font-family: 'Instrument Sans', sans-serif; font-size: clamp(8px, 2.1cqw, 11px); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.2; }
+    .orbit-name { font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(9px, 2.3cqw, 12px); font-weight: 600; line-height: 1.2; margin-top: 2px; color: #1C1B20; }
+    .orbit-core { position: absolute; inset: 20%; border-radius: 9999px; overflow: hidden; z-index: 20; }
+    .orbit-loader { position: absolute; inset: 15%; pointer-events: none; }
+    /* Core content scales with the stage so the circle is never stretched by text */
+    #orb-code { font-size: clamp(8px, 2.2cqw, 12px); padding: 2px 8px; }
+    #orb-title { font-size: clamp(12px, 4.2cqw, 22px); }
+    #orb-body { font-size: clamp(10px, 2.6cqw, 14px); }
+    #orb-author { font-size: clamp(9px, 2.2cqw, 12px); }
+    #orbit-toggle-btn { width: clamp(24px, 7cqw, 36px); height: clamp(24px, 7cqw, 36px); }
+    .orbit-core { gap: clamp(3px, 1.4cqw, 6px); padding: 6%; }
+    @container (max-width: 400px) { #orb-body { display: none !important; } }
 
     .skeuo-orb { background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F0ECF4 42%, #C8C5D3 100%); box-shadow: inset -4px -6px 12px rgba(24,13,99,0.16), inset 3px 4px 8px rgba(255,255,255,0.9), 4px 6px 0 0 #1C1B20; }
     .skeuo-orb-active { background: radial-gradient(circle at 32% 28%, #FFEEDC 0%, #FDB647 55%, #C28412 100%); box-shadow: inset -4px -6px 12px rgba(68,43,0,0.25), inset 3px 4px 8px rgba(255,255,255,0.85), 4px 6px 0 0 #180D63; }
@@ -194,9 +201,9 @@
         <div class="flex flex-col min-w-0">
           <div class="relative h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-[320px] border-b-2 border-light-on-surface overflow-hidden">
             <div id="hero-track" class="hero-track">
-              <div class="hero-slide"><div class="mock">PLACEHOLDER<span class="text-xl">Civic Academy</span><small>Monumental campus · mock image</small></div></div>
-              <div class="hero-slide"><div class="mock mock-gold">PLACEHOLDER<span class="text-xl">Governance Dialogue</span><small>Leadership fellows · mock image</small></div></div>
-              <div class="hero-slide"><div class="mock mock-teal">PLACEHOLDER<span class="text-xl">Enterprise Collaboration</span><small>Community &amp; business · mock image</small></div></div>
+              <div class="hero-slide"><img src="images/hero-academy.jpg" alt="Monumental neo-brutalist civic academy in East Africa at twilight" class="w-full h-full object-cover"></div>
+              <div class="hero-slide"><img src="images/hero-governance.jpg" alt="Executive leadership fellows in governance dialogue" class="w-full h-full object-cover"></div>
+              <div class="hero-slide"><img src="images/hero-enterprise.jpg" alt="East African leaders collaborating on enterprise and community transformation" class="w-full h-full object-cover"></div>
             </div>
           </div>
           <div id="hero-readout" class="p-6 sm:p-8 bg-light-surface-container-lowest flex flex-col gap-2 transition-opacity duration-300">
@@ -271,7 +278,7 @@
             <circle id="orbit-progress" cx="50" cy="50" r="48" fill="none" stroke="#180D63" stroke-width="2" stroke-dasharray="301.59" stroke-dashoffset="301.59" transform="rotate(-90 50 50)"></circle>
           </svg>
 
-          <article class="orbit-core skeuo-core rounded-full border-2 border-light-on-surface flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2 p-[12%]">
+          <article class="orbit-core skeuo-core rounded-full border-2 border-light-on-surface flex flex-col items-center justify-center text-center">
             <span id="orb-code" class="px-2 py-0.5 bg-light-secondary-container text-light-on-secondary-container font-label text-[9px] sm:text-label-sm uppercase">PRJ-04 // Education</span>
             <h3 id="orb-title" class="font-headline text-[13px] sm:text-headline-sm text-light-primary leading-tight">Victorious Education Services</h3>
             <p id="orb-body" class="hidden sm:block font-body text-body-md text-light-on-surface-variant text-pretty">Started in 1999 as a Kindergarten with 30 children and 3 staff members, growing into a values-driven primary and secondary learning network.</p>
@@ -294,7 +301,7 @@
               <span class="font-label text-label-sm uppercase text-light-secondary-container">Flagship 6-Month Fellowship</span>
             </div>
             <div class="h-56 sm:h-72 lg:h-80 border-b-2 border-light-on-surface">
-              <div class="mock mock-slate"><span class="text-xl">Executive Command Amphitheater</span><small>mock image</small></div>
+              <img src="images/course-amphitheater.jpg" alt="Futuristic brutalist executive command amphitheater" class="w-full h-full object-cover">
             </div>
             <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -396,14 +403,18 @@
         { tag: 'Sphere Spotlight · Business', title: 'Values-driven enterprise and financial inclusion', body: 'Equipping entrepreneurs and executives to build sustainable businesses and microfinance initiatives that uplift communities.' }
       ];
 
+      const AV_VINCENT = 'images/portrait-vincent.jpg';
+      const AV_EPHRAIM = 'images/portrait-ephraim.jpg';
+      const AV_PHYLLIS = 'images/portrait-phyllis.jpg';
+
       const alumni = [
-        { code: '01 // GOVERNANCE', name: 'Professor Vincent Anigbogu', initials: 'VA', cls: 'Class 1', sphere: 'Governance', pill: 'bg-light-primary text-light-on-primary', avatar: 'bg-light-primary text-light-on-primary', text: 'text-light-primary',
+        { code: '01 // GOVERNANCE', name: 'Professor Vincent Anigbogu', initials: 'VA', img: AV_VINCENT, cls: 'Class 1', sphere: 'Governance', pill: 'bg-light-primary text-light-on-primary', avatar: 'bg-light-primary text-light-on-primary', text: 'text-light-primary',
           quote: '“The name of the Institute was changed from Institute for Leadership and Management to Institute for National Transformation (INT) to reflect our deeper mandate for societal renewal.”',
           extended: ['Across East and West Africa, we saw that technical management alone could not heal broken public institutions. Leaders needed an unshakeable moral compass—people willing to take personal responsibility rather than blame systems.', 'Through the Oakseed Executive Leadership Course, fellows confront the real bottlenecks in their spheres of influence and commit to measurable, values-driven initiatives that outlast any single administration.'] },
-        { code: '02 // BUSINESS', name: 'Ephraim', initials: 'EP', cls: 'Class 8', sphere: 'Business', pill: 'bg-light-secondary-container text-light-on-secondary-container', avatar: 'bg-light-secondary-container text-light-on-secondary-container', text: 'text-light-secondary',
+        { code: '02 // BUSINESS', name: 'Ephraim', initials: 'EP', img: AV_EPHRAIM, cls: 'Class 8', sphere: 'Business', pill: 'bg-light-secondary-container text-light-on-secondary-container', avatar: 'bg-light-secondary-container text-light-on-secondary-container', text: 'text-light-secondary',
           quote: '“I got to understand that I am an implementer and that I work best in situations in which I know my values anchor every strategic decision I make.”',
           extended: ['Before joining the cohort, I treated strategy and personal conviction as two separate worlds. The six-month programme forced me to audit how my daily commercial decisions either build or erode trust.', 'Clarifying my personal leadership identity gave me the courage to turn down shortcuts, mentor younger managers, and build an enterprise that measures success by community uplift alongside profit.'] },
-        { code: '03 // MEDIA', name: 'Phyllis N. Katana', initials: 'PK', cls: 'Class 12', sphere: 'Media', pill: 'bg-light-tertiary-container text-light-on-tertiary-container', avatar: 'bg-light-tertiary-container text-light-on-tertiary-container', text: 'text-light-tertiary',
+        { code: '03 // MEDIA', name: 'Phyllis N. Katana', initials: 'PK', img: AV_PHYLLIS, cls: 'Class 12', sphere: 'Media', pill: 'bg-light-tertiary-container text-light-on-tertiary-container', avatar: 'bg-light-tertiary-container text-light-on-tertiary-container', text: 'text-light-tertiary',
           quote: '“As I engage with the programme, I learned that I am a solution-bearer in media. The burden is God-given, and the tools here equip us to act.”',
           extended: ['Media often amplifies cynicism because outrage travels faster than solutions. At INT, I discovered how to frame investigative storytelling around constructive accountability rather than despair.', 'The cohort peer-review sessions sharpened my project proposal into a practical editorial framework that amplifies ethical civic voices across Uganda.'] },
         { code: '04 // BUSINESS', name: 'Henry Damulira', initials: 'HD', cls: 'Class 15', sphere: 'Business', pill: 'bg-light-secondary-container text-light-on-secondary-container', avatar: 'bg-light-secondary-container text-light-on-secondary-container', text: 'text-light-secondary',
@@ -515,7 +526,9 @@
             '<div class="flex flex-col gap-4">' +
               '<span class="font-label text-label-sm uppercase ' + a.text + '">' + a.code + '</span>' +
               '<div class="flex items-center gap-4">' +
-                '<div class="w-14 h-14 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0 ' + a.avatar + '" aria-hidden="true">' + a.initials + '</div>' +
+                (a.img
+                  ? '<img src="' + a.img + '" alt="' + a.name + '" class="w-14 h-14 border-2 border-light-on-surface object-cover shrink-0">'
+                  : '<div class="w-14 h-14 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0 ' + a.avatar + '" aria-hidden="true">' + a.initials + '</div>') +
                 '<div class="flex flex-col gap-1.5 min-w-0">' +
                   '<h3 class="font-headline text-title-lg text-light-on-surface">' + a.name + '</h3>' +
                   '<div class="flex flex-wrap items-center gap-1.5">' +
@@ -588,8 +601,13 @@
         $('modal-alumni-sphere').textContent = a.sphere;
         $('modal-alumni-sphere').className = 'px-2.5 py-0.5 rounded-full border border-light-on-surface font-label text-label-sm ' + a.pill;
         const av = $('modal-alumni-avatar');
-        av.textContent = a.initials;
-        av.className = 'w-16 h-16 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0 ' + a.avatar;
+        if (a.img) {
+          av.innerHTML = '<img src="' + a.img + '" alt="' + a.name + '" class="w-full h-full object-cover">';
+          av.className = 'w-16 h-16 border-2 border-light-on-surface overflow-hidden shrink-0';
+        } else {
+          av.textContent = a.initials;
+          av.className = 'w-16 h-16 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0 ' + a.avatar;
+        }
         $('modal-alumni-quote').textContent = a.quote;
         const ext = $('modal-alumni-extended');
         ext.innerHTML = '';
