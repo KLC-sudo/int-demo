@@ -2,6 +2,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Institute for National Transformation — Sci-Fi Brutalist</title>
+  <style>
+    /* Widescreen responsive utilities */
+    .widescreen-container { max-width: 100%; width: 100%; margin: 0 auto; }
+    @media (min-width: 768px) { .widescreen-container { max-width: 90vw; } }
+    @media (min-width: 1024px) { .widescreen-container { max-width: 85vw; } }
+    @media (min-width: 1440px) { .widescreen-container { max-width: 1280px; } }
+    @media (min-width: 1920px) { .widescreen-container { max-width: 1400px; } }
+    /* Orbit responsive scaling */
+    .orbit-map { position: relative; width: 100%; max-width: 540px; margin: 0 auto; }
+    .orbit-map-inner { padding-bottom: 100%; position: relative; }
+    .orbit-ring-outer { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #1C1B20; }
+    .orbit-ring-inner { position: absolute; left: 50%; top: 50%; width: 75%; height: 75%; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed #787582; pointer-events: none; }
+    .orbit-center { position: absolute; left: 50%; top: 50%; width: 68%; height: 68%; transform: translate(-50%, -50%); z-index: 20; }
+    .orbit-orb { position: absolute; width: 22%; height: 22%; border-radius: 50%; border: 2px solid #1C1B20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; z-index: 10; transition: filter 150ms ease, outline 150ms ease; padding: 4px; }
+    @media (min-width: 640px) { .orbit-orb { width: 24%; height: 24%; } }
+    @media (min-width: 768px) { .orbit-orb { width: 26%; height: 26%; } }
+    .orb-label { font-size: 9px; line-height: 1.1; text-transform: uppercase; font-weight: 600; letter-spacing: 0.25px; }
+    .orb-name { font-size: 9px; line-height: 1.2; font-weight: 600; margin-top: 2px; }
+    @media (min-width: 640px) { .orb-label { font-size: 11px; } .orb-name { font-size: 11px; } }
+    .mock-img { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #180D63 0%, #2E2878 50%, #180D63 100%); color: #FFFFFF; font-family: 'Instrument Sans', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1px; text-align: center; border: 2px solid #1C1B20; overflow: hidden; }
+    .mock-img-alt { background: linear-gradient(135deg, #442B00 0%, #815500 50%, #442B00 100%); }
+    .mock-img-tertiary { background: linear-gradient(135deg, #002421 0%, #003C36 50%, #002421 100%); }
+    .mock-img-light { background: linear-gradient(135deg, #E5E1E9 0%, #F0ECF4 50%, #E5E1E9 100%); color: #1C1B20; }
+  </style>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -141,14 +165,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .brutal-shadow { box-shadow: 4px 4px 0 0 #180D63; } .brutal-shadow-amber { box-shadow: 4px 4px 0 0 #FDB647; } .btn-tactile { transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .btn-tactile:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 #180D63; } .btn-tactile:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #180D63; } .project-orb:hover { filter: brightness(1.05); outline: 3px solid #180D63; outline-offset: 2px; } .project-orb:active { filter: brightness(0.92); outline: 3px solid #FDB647; outline-offset: 0px; } .skeuo-orb { background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F0ECF4 42%, #C8C5D3 100%); box-shadow: inset -4px -6px 12px rgba(24, 13, 99, 0.16), inset 3px 4px 8px rgba(255, 255, 255, 0.9), 4px 6px 0 0 #1C1B20; } .skeuo-orb-active { background: radial-gradient(circle at 32% 28%, #FFEEDC 0%, #FDB647 55%, #C28412 100%); box-shadow: inset -4px -6px 12px rgba(68, 43, 0, 0.25), inset 3px 4px 8px rgba(255, 255, 255, 0.85), 4px 6px 0 0 #180D63; } .skeuo-core { background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FCF8FF 58%, #E5E1E9 100%); box-shadow: inset -8px -12px 24px rgba(24, 13, 99, 0.10), inset 6px 8px 16px rgba(255, 255, 255, 0.95), 0 6px 18px rgba(24, 13, 99, 0.14); } #reflection-modal.is-open { opacity: 1; pointer-events: auto; } #reflection-modal.is-open #reflection-modal-panel { opacity: 1; transform: translateY(0) scale(1); } @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } @keyframes orbitCounterSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } } @media (min-width: 768px) { .orbit-track { animation: orbitSpin 50s linear infinite; } .orbit-orb-pos { animation: orbitCounterSpin 50s linear infinite; } .orbit-paused .orbit-track, .orbit-paused .orbit-orb-pos { animation-play-state: paused; } }</style>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .brutal-shadow { box-shadow: 4px 4px 0 0 #180D63; } .brutal-shadow-amber { box-shadow: 4px 4px 0 0 #FDB647; } .btn-tactile { transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .btn-tactile:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 #180D63; } .btn-tactile:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #180D63; } .orbit-orb:hover { filter: brightness(1.05); outline: 3px solid #180D63; outline-offset: 2px; } .orbit-orb:active { filter: brightness(0.92); outline: 3px solid #FDB647; outline-offset: 0px; } .skeuo-orb { background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F0ECF4 42%, #C8C5D3 100%); box-shadow: inset -4px -6px 12px rgba(24, 13, 99, 0.16), inset 3px 4px 8px rgba(255, 255, 255, 0.9), 4px 6px 0 0 #1C1B20; } .skeuo-orb-active { background: radial-gradient(circle at 32% 28%, #FFEEDC 0%, #FDB647 55%, #C28412 100%); box-shadow: inset -4px -6px 12px rgba(68, 43, 0, 0.25), inset 3px 4px 8px rgba(255, 255, 255, 0.85), 4px 6px 0 0 #180D63; } .skeuo-core { background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FCF8FF 58%, #E5E1E9 100%); box-shadow: inset -8px -12px 24px rgba(24, 13, 99, 0.10), inset 6px 8px 16px rgba(255, 255, 255, 0.95), 0 6px 18px rgba(24, 13, 99, 0.14); } #reflection-modal.is-open { opacity: 1; pointer-events: auto; } #reflection-modal.is-open #reflection-modal-panel { opacity: 1; transform: translateY(0) scale(1); }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- HUD Telemetry Bar -->
     <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-on-surface">
-      <div class="max-w-7xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-4">
+      <div class="widescreen-container mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-6">
           <span class="font-label text-label-sm uppercase text-light-secondary-container" data-design-text-token="label-sm">INT // UGANDA</span>
           <a href="tel:+256780267541" class="font-label text-label-sm tabular-nums text-light-inverse-on-surface hover:text-light-secondary-container" data-design-text-token="label-sm">+256 780 267 541</a>
@@ -162,7 +186,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Structural Modular Header -->
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-on-surface">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="widescreen-container mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <a href="#home" class="lg:col-span-4 px-6 py-4 flex items-center gap-3 border-b-2 lg:border-b-0 lg:border-r-2 border-light-on-surface">
           <div class="w-10 h-10 rounded-none bg-light-primary border-2 border-light-on-surface flex items-center justify-center text-light-on-primary shrink-0">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -191,7 +215,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Sci-Fi Brutalist Command Hero -->
       <section id="home" class="border-b-2 border-light-on-surface bg-light-surface">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div class="widescreen-container mx-auto grid grid-cols-1 lg:grid-cols-12">
           <!-- Left Command Module -->
           <div class="lg:col-span-6 bg-light-primary text-light-on-primary p-8 lg:p-12 flex flex-col justify-between gap-8 border-b-2 lg:border-b-0 lg:border-r-2 border-light-on-surface">
             <div class="flex items-center justify-between">
@@ -243,9 +267,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="lg:col-span-6 flex flex-col">
             <div class="relative flex-1 min-h-72 max-h-[380px] border-b-2 border-light-on-surface overflow-hidden">
               <div id="hero-slide-track" class="flex w-full h-full transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-IjT94vTpqHnpvZscmOq_IpWP4zrAf8SAl7VNHBtAGxhinnoGnxOPmOVC5DIIFPkq5J87S7upGVOTfqnNYTKqbk_fzuneOZkxgAxCplSvZXRNMtVLgruzQx00MJ_x7tIIJQI6DY-lD1X4Ckz_CU3fs33OhanpkUHIHyVeamW812du9Vowf_ltdU7__vmSDJn3gB0A5SAlE9d1qeC1_5L3RqflN9E-7Hlkn-h2l9328IHkzLKiKUVOmBkMTrng4A" alt="Monumental neo-brutalist civic academy in East Africa at twilight" class="w-full h-full shrink-0 object-cover">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC68zoEkZIDLcT31fDFaCJ6AHB5api6iCFQRHDcAItEAhi875kIXrpUTf_Fghg47kA09bAiY5pjn7qNtOBEadESJpWhC-B94TsDxttcimqw3EDP7VJ1rbnjZrpYfFr197dng-CGhYMQ3aNgfMxnqCEK91CbLPnshFWxdpZ3yaxSuvMz-pEf6kA_aR-eYUF1Wl9tNz2ypm_RnmrkvGmVVM_uvqfLUzSwkTMJ3Dlb4TXmyMezakBl0OF3dMx5gJVbdMCy" alt="Executive leadership fellows in governance dialogue" class="w-full h-full shrink-0 object-cover">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkh4EE7nwkqHy2NolW7aTDPKQTJDeqMhwvxMQ3ahFnz1Xa5YdKv3H3I_Id9smhUDBdzErlLW1Z76eArFJ-hB4iqOMidcjN6caeVkMuCB04FhuDVr-DdkMjl2aYQ3KeFabGdWjLJo3NPFAxopGgBPAB1UwVDFf830S3urf4Ufhz5Ihaeycm5NGjSI06-b-6Lg--sVwMPvtXb3vY82i9cguahsBl7xG-VltXv-aLTuFkgPWsxUTtwD9OGQKFOhog1v8" alt="East African leaders collaborating on enterprise and community transformation" class="w-full h-full shrink-0 object-cover">
+                <div class="mock-img w-full h-full shrink-0 text-body-lg p-4" aria-label="Monumental neo-brutalist civic academy">CIVIC ACADEMY<br><span class="text-label-sm opacity-70">National Transformation Campus</span></div>
+                <div class="mock-img mock-img-alt w-full h-full shrink-0 text-body-lg p-4" aria-label="Executive leadership fellows in governance dialogue">GOVERNANCE DIALOGUE<br><span class="text-label-sm opacity-70">Leadership Fellows in Session</span></div>
+                <div class="mock-img mock-img-tertiary w-full h-full shrink-0 text-body-lg p-4" aria-label="East African leaders collaborating on enterprise">ENTERPRISE COLLABORATION<br><span class="text-label-sm opacity-70">Community &amp; Business Leaders</span></div>
               </div>
             </div>
             <div id="hero-sphere-readout" class="p-8 bg-light-surface-container-lowest flex flex-col gap-2 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
@@ -263,7 +287,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- What Our Alumni Say: Eased 3-Card Carousel with Pill Metadata & Seeker Loader -->
       <section id="alumni-section" class="bg-light-surface-container-low border-b-2 border-light-on-surface">
-        <div class="max-w-7xl mx-auto">
+        <div class="widescreen-container mx-auto">
           <div class="px-6 py-8 border-b-2 border-light-on-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">What our alumni say</h2>
           </div>
@@ -278,7 +302,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">01 // GOVERNANCE</span>
                     </div>
                     <div class="flex items-center gap-4">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRPN1KYubdKKglqwPU8G4B2DAGjk42Hcnf8h4PxN3E1kudNnRAc2nsUre8wHsFmSB0N7oxms-VcWsN8Kib-VLZqj6MxpzpLshy3WUxIVxl4gVlHyNaRQCjeh87c-1kfnml0Hj1LCmmge-P_1ZM1J1JnVOJ33CHhO9OVwiOhCSP41nT9qCmlevH90geafCRFqnzjsb6b7PGdViGNzhSDQhi8Xwzpw0BPOtmBK4AffDCZIKLJUm9pvPlQA" alt="Professor Vincent Anigbogu" class="w-14 h-14 rounded-none object-cover border-2 border-light-on-surface shrink-0">
+                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">VA</div>
                       <div class="flex flex-col gap-1.5">
                         <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Professor Vincent Anigbogu</h3>
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -300,7 +324,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">02 // BUSINESS</span>
                     </div>
                     <div class="flex items-center gap-4">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUM05sRi3ziPxvg2lKJxdKiWr9g5z2th_pQEsafBA5J8N_Eq2Cyx5utWn0jaUdaiP6IDhnteOnRETfyKveuAMDi5AFzp6bSMQVDKzFY5cPex7YYtRUEM8CzQ7qhXSXJIQELbA1iSISCuH70WmiZfbXHMVJukpMRvFcHVCo82w-XhsEp2i-syCBcj3XuS0iv9pvkThQdhIYM0SmfzLC1T1oOXMOyr8_Y5DJVuAjQJdpLyLDU3w2LxxjOA" alt="Ephraim" class="w-14 h-14 rounded-none object-cover border-2 border-light-on-surface shrink-0">
+                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">EP</div>
                       <div class="flex flex-col gap-1.5">
                         <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Ephraim</h3>
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -322,7 +346,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span class="font-label text-label-sm uppercase text-light-tertiary" data-design-text-token="label-sm">03 // MEDIA</span>
                     </div>
                     <div class="flex items-center gap-4">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuM9m2a9Yl4-4TKOXYd1hJi7TSbyYn1dhx0Y5MKH5-J2rjlqmxWBZX-sgE-CJvIOH_KFUSTLq0xWmLJEIn9aYX1K-Y0udDCZifEMepSbsT3KwVrG9Bl2t2MHIJPy9qbVguhn8bwFz0klqPCkuMJx4fVngugqYo8zKhAO3_O4m106908Bp2KTuOdA4NgwKwpAMJ3JPQMGPWoLAf3dX4_g0za2bbHq3Oc0ja0gRDftKx9PMfZr-UpR9l" alt="Phyllis N. Katana" class="w-14 h-14 rounded-none object-cover border-2 border-light-on-surface shrink-0">
+                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">PK</div>
                       <div class="flex flex-col gap-1.5">
                         <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Phyllis N. Katana</h3>
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -499,7 +523,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Alumni Projects: Minimalist Skeuomorphic Spherical Orbit -->
       <section class="bg-light-surface py-16 border-b-2 border-light-on-surface">
-        <div class="max-w-7xl mx-auto px-6">
+        <div class="widescreen-container mx-auto px-6">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div class="max-w-prose">
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Alumni Projects</h2>
@@ -515,54 +539,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Spherical Border Interactive Stage -->
-          <div id="orbit-stage" class="relative w-full max-w-4xl mx-auto md:h-[680px] flex flex-col items-center justify-center gap-8">
-            <!-- Spinning 540px Spherical Border & Aligned Orbs -->
-            <div class="orbit-track grid grid-cols-2 sm:grid-cols-3 gap-4 w-full md:relative md:block md:w-[540px] md:h-[540px] md:rounded-full md:border-2 md:border-light-on-surface">
-              <div aria-hidden="true" class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border border-dashed border-light-outline pointer-events-none"></div>
+          <!-- Spherical Border Interactive Stage (Responsive) -->
+          <div id="orbit-stage" class="relative w-full flex flex-col items-center justify-center gap-6 md:gap-0">
+            <!-- Map container: percentage-based so it scales with viewport -->
+            <div class="orbit-map w-full max-w-[95vw] sm:max-w-[540px]">
+              <div class="orbit-map-inner">
+                <!-- Outer ring -->
+                <div class="hidden md:block orbit-ring-outer"></div>
+                <!-- Inner dashed ring -->
+                <div class="hidden md:block orbit-ring-inner"></div>
 
-              <button type="button" data-orb-idx="0" data-sphere="Business" style="left: 50%; top: 0%;" class="project-orb orbit-orb-pos md:absolute w-full md:w-32 h-28 md:h-32 rounded-full border-2 border-light-on-surface p-3 flex flex-col items-center justify-center text-center transition-colors duration-state-change cursor-pointer z-10 skeuo-orb">
-                <span class="font-label text-label-sm uppercase text-light-on-secondary-container" data-design-text-token="label-sm">Business</span>
-                <span class="font-headline text-label-md text-light-on-surface mt-1" data-design-text-token="label-md">Air Save LTD</span>
-              </button>
-
-              <button type="button" data-orb-idx="1" data-sphere="Governance" style="left: 97.55%; top: 34.55%;" class="project-orb orbit-orb-pos md:absolute w-full md:w-32 h-28 md:h-32 rounded-full border-2 border-light-on-surface skeuo-orb p-3 flex flex-col items-center justify-center text-center transition-colors duration-state-change cursor-pointer z-10">
-                <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Governance</span>
-                <span class="font-headline text-label-md text-light-on-surface mt-1" data-design-text-token="label-md">Law Mentoring</span>
-              </button>
-
-              <button type="button" data-orb-idx="2" data-sphere="Business" style="left: 79.39%; top: 90.45%;" class="project-orb orbit-orb-pos md:absolute w-full md:w-32 h-28 md:h-32 rounded-full border-2 border-light-on-surface skeuo-orb p-3 flex flex-col items-center justify-center text-center transition-colors duration-state-change cursor-pointer z-10">
-                <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Business</span>
-                <span class="font-headline text-label-md text-light-on-surface mt-1" data-design-text-token="label-md">P-Save Project</span>
-              </button>
-
-              <button type="button" data-orb-idx="3" data-sphere="Education" style="left: 20.61%; top: 90.45%;" class="project-orb orbit-orb-pos md:absolute w-full md:w-32 h-28 md:h-32 rounded-full border-2 border-light-on-surface p-3 flex flex-col items-center justify-center text-center transition-colors duration-state-change cursor-pointer z-10 skeuo-orb-active">
-                <span class="font-label text-label-sm uppercase text-light-tertiary" data-design-text-token="label-sm">Education</span>
-                <span class="font-headline text-label-md text-light-on-surface mt-1" data-design-text-token="label-md">Victorious Ed.</span>
-              </button>
-
-              <button type="button" data-orb-idx="4" data-sphere="Education" style="left: 2.45%; top: 34.55%;" class="project-orb orbit-orb-pos col-span-2 sm:col-span-1 md:absolute w-full md:w-32 h-28 md:h-32 rounded-full border-2 border-light-on-surface skeuo-orb p-3 flex flex-col items-center justify-center text-center transition-colors duration-state-change cursor-pointer z-10">
-                <span class="font-label text-label-sm uppercase text-light-tertiary" data-design-text-token="label-sm">Education</span>
-                <span class="font-headline text-label-md text-light-on-surface mt-1" data-design-text-token="label-md">Imagine Me</span>
-              </button>
-            </div>
-
-            <!-- Central Skeuomorphic Core Sphere + Radial Progress Loader -->
-            <div class="relative md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 flex items-center justify-center z-20 w-full md:w-[368px] md:h-[368px]">
-              <svg viewBox="0 0 368 368" class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[368px] h-[368px] -rotate-90 pointer-events-none" aria-hidden="true">
-                <circle cx="184" cy="184" r="178" fill="none" stroke="#E5E1E9" stroke-width="6"></circle>
-                <circle id="radial-loader-ring" cx="184" cy="184" r="178" fill="none" stroke="#180D63" stroke-width="6" stroke-linecap="butt" stroke-dasharray="1118.41" stroke-dashoffset="1118.41" style="stroke-dashoffset: 540.058;"></circle>
-              </svg>
-
-              <article class="relative w-full md:w-[336px] md:h-[336px] rounded-none md:rounded-full border-2 border-light-on-surface skeuo-core p-7 flex flex-col items-center justify-center text-center gap-2.5">
-                <span id="orb-code" class="px-3 py-0.5 rounded-none bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm uppercase" data-design-text-token="label-sm">PRJ-04 // Education</span>
-                <h3 id="orb-title" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Victorious Education Services</h3>
-                <p id="orb-body" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Started in 1999 as a Kindergarten with 30 children and 3 staff members, growing into a values-driven primary and secondary learning network.</p>
-                <p id="orb-author" class="font-label text-label-md text-light-on-surface pt-2 border-t-2 border-light-on-surface" data-design-text-token="label-md">Education by Dr. Barbara Ofwono Buyondo</p>
-                <button id="orbit-toggle-btn" type="button" aria-pressed="false" aria-label="Pause orbit" title="Pause orbit" class="btn-tactile mt-1 inline-flex items-center justify-center w-9 h-9 rounded-none border-2 border-light-on-surface bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface">
-                  <span id="orbit-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">pause</span>
+                <!-- Orbs positioned using percentage coordinates -->
+                <button type="button" data-orb-idx="0" data-sphere="Business" style="left: 50%; top: 0%;" class="orbit-orb skeuo-orb">
+                  <span class="orb-label text-light-on-secondary-container">Business</span>
+                  <span class="orb-name text-light-on-surface">Air Save LTD</span>
                 </button>
-              </article>
+                <button type="button" data-orb-idx="1" data-sphere="Governance" style="left: 97.55%; top: 34.55%;" class="orbit-orb skeuo-orb">
+                  <span class="orb-label text-light-primary">Governance</span>
+                  <span class="orb-name text-light-on-surface">Law Mentoring</span>
+                </button>
+                <button type="button" data-orb-idx="2" data-sphere="Business" style="left: 79.39%; top: 90.45%;" class="orbit-orb skeuo-orb">
+                  <span class="orb-label text-light-secondary">Business</span>
+                  <span class="orb-name text-light-on-surface">P-Save Project</span>
+                </button>
+                <button type="button" data-orb-idx="3" data-sphere="Education" style="left: 20.61%; top: 90.45%;" class="orbit-orb skeuo-orb-active">
+                  <span class="orb-label text-light-tertiary">Education</span>
+                  <span class="orb-name text-light-on-surface">Victorious Ed.</span>
+                </button>
+                <button type="button" data-orb-idx="4" data-sphere="Education" style="left: 2.45%; top: 34.55%;" class="orbit-orb skeuo-orb">
+                  <span class="orb-label text-light-tertiary">Education</span>
+                  <span class="orb-name text-light-on-surface">Imagine Me</span>
+                </button>
+
+                <!-- Central Core Sphere + Radial Progress Loader -->
+                <div class="orbit-center flex items-center justify-center">
+                  <svg viewBox="0 0 100 100" class="hidden md:block absolute inset-0 w-full h-full -rotate-90 pointer-events-none" aria-hidden="true">
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="#E5E1E9" stroke-width="3"></circle>
+                    <circle id="radial-loader-ring" cx="50" cy="50" r="48" fill="none" stroke="#180D63" stroke-width="3" stroke-linecap="butt" stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
+                  </svg>
+                  <article class="relative w-full h-full rounded-none md:rounded-full border-2 border-light-on-surface skeuo-core p-3 sm:p-5 md:p-6 flex flex-col items-center justify-center text-center gap-1 md:gap-2">
+                    <span id="orb-code" class="px-2 py-0.5 rounded-none bg-light-secondary-container text-light-on-secondary-container font-label text-[9px] md:text-label-sm uppercase" data-design-text-token="label-sm">PRJ-04 // Education</span>
+                    <h3 id="orb-title" class="font-headline text-sm md:text-headline-sm text-light-primary leading-tight" data-design-text-token="headline-sm">Victorious Education Services</h3>
+                    <p id="orb-body" class="font-body text-[11px] md:text-body-md text-light-on-surface-variant text-pretty leading-tight" data-design-text-token="body-md">Started in 1999 as a Kindergarten with 30 children and 3 staff members, growing into a values-driven primary and secondary learning network.</p>
+                    <p id="orb-author" class="font-label text-[10px] md:text-label-md text-light-on-surface pt-1 md:pt-2 border-t-2 border-light-on-surface" data-design-text-token="label-md">Education by Dr. Barbara Ofwono Buyondo</p>
+                    <button id="orbit-toggle-btn" type="button" aria-pressed="false" aria-label="Pause orbit" title="Pause orbit" class="btn-tactile mt-0.5 md:mt-1 inline-flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded-none border-2 border-light-on-surface bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface">
+                      <span id="orbit-toggle-icon" class="material-symbols-outlined text-sm md:text-title-lg" aria-hidden="true">pause</span>
+                    </button>
+                  </article>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -570,7 +595,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Courses & Blog Command Modules -->
       <section id="courses" class="bg-light-surface-container-low py-16">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="widescreen-container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div class="lg:col-span-7 flex flex-col">
             <article class="flex-1 flex flex-col rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow overflow-hidden">
               <div class="px-6 py-3 bg-light-primary text-light-on-primary border-b-2 border-light-on-surface flex items-center justify-between">
@@ -578,7 +603,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-label text-label-sm uppercase text-light-secondary-container" data-design-text-token="label-sm">Flagship 6-Month Fellowship</span>
               </div>
               <div class="h-64 border-b-2 border-light-on-surface overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAw-XG4bR4Cm8wN-qPSjlcCMuL_SSUAAnEXjcewG3eEpg6zs1Dr4Pa11zyOVb_vMicdssZNjWBUBdqA6c4GuKF0qk06D3bxNQRyl0bzx9ql0QImlRb9LjE1oQ3YiWVougw1mzQEZrFVA4y2Q_GMv9a6724bxqRCdynIgVwBxt1Iv1JumpID_coNPN-5v_NFjhGVSk0aH8RBMYJAEUUYnVhYmw4pneqW6asjc0Fl7nMChUnCXdKDp1ERWXG1vA" alt="Futuristic brutalist executive command amphitheater" class="w-full h-full object-cover">
+                <div class="w-full h-full mock-img text-body-lg" aria-label="Futuristic brutalist executive command amphitheater">EXECUTIVE COMMAND<br><span class="text-label-sm opacity-70">Leadership Amphitheater</span></div>
               </div>
               <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex flex-col gap-2">
@@ -620,7 +645,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Footer -->
     <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface py-14 border-t-2 border-light-on-surface">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="widescreen-container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="flex flex-col gap-3">
           <h3 class="font-headline text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">About Us</h3>
           <p class="font-body text-body-md text-light-inverse-on-surface/80" data-design-text-token="body-md">
@@ -694,7 +719,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ];
 
       const orbitStage = document.getElementById('orbit-stage');
-      const orbs = document.querySelectorAll('.project-orb');
+      const orbs = document.querySelectorAll('.orbit-orb');
       const codeEl = document.getElementById('orb-code');
       const titleEl = document.getElementById('orb-title');
       const bodyEl = document.getElementById('orb-body');
@@ -703,7 +728,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const toggleBtn = document.getElementById('orbit-toggle-btn');
       const toggleIcon = document.getElementById('orbit-toggle-icon');
 
-      const CIRCUMFERENCE = 1118.41;
+      const CIRCUMFERENCE = 301.59;
       const DWELL_MS = 5000;
       let currentIdx = 0;
       let currentFilter = 'all';
@@ -737,7 +762,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function setPaused(paused) {
         isPaused = paused;
-        orbitStage.classList.toggle('orbit-paused', isPaused);
         toggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
         toggleBtn.setAttribute('aria-label', isPaused ? 'Resume orbit' : 'Pause orbit');
         toggleBtn.setAttribute('title', isPaused ? 'Resume orbit' : 'Pause orbit');
@@ -939,7 +963,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           cls: 'Class 1',
           sphere: 'Governance',
           sphereClasses: 'bg-light-primary text-light-on-primary',
-          avatarImg: 'https://lh3.googleusercontent.com/aida/ALJJyrDRPN1KYubdKKglqwPU8G4B2DAGjk42Hcnf8h4PxN3E1kudNnRAc2nsUre8wHsFmSB0N7oxms-VcWsN8Kib-VLZqj6MxpzpLshy3WUxIVxl4gVlHyNaRQCjeh87c-1kfnml0Hj1LCmmge-P_1ZM1J1JnVOJ33CHhO9OVwiOhCSP41nT9qCmlevH90geafCRFqnzjsb6b7PGdViGNzhSDQhi8Xwzpw0BPOtmBK4AffDCZIKLJUm9pvPlQA',
+          avatarImg: null,
           initials: 'VA',
           quote: '“The name of the Institute was changed from Institute for Leadership and Management to Institute for National Transformation (INT) to reflect our deeper mandate for societal renewal.”',
           extended: [
@@ -953,7 +977,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           cls: 'Class 8',
           sphere: 'Business',
           sphereClasses: 'bg-light-secondary-container text-light-on-secondary-container',
-          avatarImg: 'https://lh3.googleusercontent.com/aida/ALJJyrCUM05sRi3ziPxvg2lKJxdKiWr9g5z2th_pQEsafBA5J8N_Eq2Cyx5utWn0jaUdaiP6IDhnteOnRETfyKveuAMDi5AFzp6bSMQVDKzFY5cPex7YYtRUEM8CzQ7qhXSXJIQELbA1iSISCuH70WmiZfbXHMVJukpMRvFcHVCo82w-XhsEp2i-syCBcj3XuS0iv9pvkThQdhIYM0SmfzLC1T1oOXMOyr8_Y5DJVuAjQJdpLyLDU3w2LxxjOA',
+          avatarImg: null,
           initials: 'EP',
           quote: '“I got to understand that I am an implementer and that I work best in situations in which I know my values anchor every strategic decision I make.”',
           extended: [
@@ -967,7 +991,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           cls: 'Class 12',
           sphere: 'Media',
           sphereClasses: 'bg-light-tertiary-container text-light-on-tertiary-container',
-          avatarImg: 'https://lh3.googleusercontent.com/aida/ALJJyrDuM9m2a9Yl4-4TKOXYd1hJi7TSbyYn1dhx0Y5MKH5-J2rjlqmxWBZX-sgE-CJvIOH_KFUSTLq0xWmLJEIn9aYX1K-Y0udDCZifEMepSbsT3KwVrG9Bl2t2MHIJPy9qbVguhn8bwFz0klqPCkuMJx4fVngugqYo8zKhAO3_O4m106908Bp2KTuOdA4NgwKwpAMJ3JPQMGPWoLAf3dX4_g0za2bbHq3Oc0ja0gRDftKx9PMfZr-UpR9l',
+          avatarImg: null,
           initials: 'PK',
           quote: '“As I engage with the programme, I learned that I am a solution-bearer in media. The burden is God-given, and the tools here equip us to act.”',
           extended: [
