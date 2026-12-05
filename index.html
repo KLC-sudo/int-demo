@@ -84,24 +84,29 @@
     .alumni-seeker { position: relative; flex: 1; height: 12px; border: 2px solid #1C1B20; background: #FFFFFF; overflow: hidden; cursor: pointer; }
     .alumni-seeker-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #180D63; }
 
-    /* Orbit — square stage, circle boxes with definite height so content can never stretch them */
-    .orbit-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto; container-type: inline-size; }
+    /* Orbit — square stage, concentric rings, orbs rotate clockwise with upright labels */
+    .orbit-stage { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; margin: 0 auto; container-type: inline-size; }
     .orbit-ring { position: absolute; inset: 0; border: 2px solid #1C1B20; border-radius: 9999px; }
-    .orbit-dash { position: absolute; inset: 13%; border: 1px dashed #787582; border-radius: 9999px; pointer-events: none; }
-    .orbit-orb { position: absolute; width: 22%; height: 22%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6%; border: 2px solid #1C1B20; border-radius: 9999px; overflow: hidden; cursor: pointer; z-index: 10; transition: opacity 200ms ease, filter 150ms ease; }
+    .orbit-dash { position: absolute; inset: 12.5%; border: 1px dashed #787582; border-radius: 9999px; pointer-events: none; }
+    .orbit-rotor { position: absolute; inset: 0; animation: orbit-cw 50s linear infinite; }
+    .orbit-anchor { position: absolute; width: 22%; height: 22%; transform: translate(-50%, -50%); }
+    .orbit-orb { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6%; border: 2px solid #1C1B20; border-radius: 9999px; overflow: hidden; cursor: pointer; z-index: 10; animation: orbit-ccw 50s linear infinite; transition: opacity 200ms ease, filter 150ms ease; }
+    @keyframes orbit-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes orbit-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+    #orbit-stage.is-paused .orbit-rotor, #orbit-stage.is-paused .orbit-orb { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .orbit-rotor, .orbit-orb { animation: none; } }
     .orbit-orb:hover { filter: brightness(1.05); outline: 3px solid #180D63; outline-offset: 2px; }
     .orbit-orb.is-dim { opacity: 0.3; }
     .orbit-label { font-family: 'Instrument Sans', sans-serif; font-size: clamp(8px, 2.1cqw, 11px); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.2; }
     .orbit-name { font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(9px, 2.3cqw, 12px); font-weight: 600; line-height: 1.2; margin-top: 2px; color: #1C1B20; }
-    .orbit-core { position: absolute; inset: 20%; border-radius: 9999px; overflow: hidden; z-index: 20; }
-    .orbit-loader { position: absolute; inset: 15%; pointer-events: none; }
+    .orbit-core { position: absolute; inset: 19%; border-radius: 9999px; overflow: hidden; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: clamp(4px, 1.8cqw, 10px); padding: 7%; }
+    .orbit-loader { position: absolute; inset: 14%; pointer-events: none; }
     /* Core content scales with the stage so the circle is never stretched by text */
-    #orb-code { font-size: clamp(8px, 2.2cqw, 12px); padding: 2px 8px; }
-    #orb-title { font-size: clamp(12px, 4.2cqw, 22px); }
-    #orb-body { font-size: clamp(10px, 2.6cqw, 14px); }
-    #orb-author { font-size: clamp(9px, 2.2cqw, 12px); }
+    #orb-code { font-size: clamp(8px, 2.1cqw, 12px); padding: 2px 8px; }
+    #orb-title { font-size: clamp(12px, 3.9cqw, 21px); }
+    #orb-body { font-size: clamp(10px, 2.5cqw, 14px); }
+    #orb-author { font-size: clamp(9px, 2.1cqw, 12px); }
     #orbit-toggle-btn { width: clamp(24px, 7cqw, 36px); height: clamp(24px, 7cqw, 36px); }
-    .orbit-core { gap: clamp(3px, 1.4cqw, 6px); padding: 6%; }
     @container (max-width: 400px) { #orb-body { display: none !important; } }
 
     .skeuo-orb { background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F0ECF4 42%, #C8C5D3 100%); box-shadow: inset -4px -6px 12px rgba(24,13,99,0.16), inset 3px 4px 8px rgba(255,255,255,0.9), 4px 6px 0 0 #1C1B20; }
@@ -252,26 +257,38 @@
           <div class="orbit-ring"></div>
           <div class="orbit-dash"></div>
 
-          <button type="button" data-orb-idx="0" data-sphere="Business" class="orbit-orb skeuo-orb" style="left: 50%; top: 10%;">
-            <span class="orbit-label text-light-secondary">Business</span>
-            <span class="orbit-name">Air Save LTD</span>
-          </button>
-          <button type="button" data-orb-idx="1" data-sphere="Governance" class="orbit-orb skeuo-orb" style="left: 88.04%; top: 37.64%;">
-            <span class="orbit-label text-light-primary">Governance</span>
-            <span class="orbit-name">Law Mentoring</span>
-          </button>
-          <button type="button" data-orb-idx="2" data-sphere="Business" class="orbit-orb skeuo-orb" style="left: 73.51%; top: 82.36%;">
-            <span class="orbit-label text-light-secondary">Business</span>
-            <span class="orbit-name">P-Save Project</span>
-          </button>
-          <button type="button" data-orb-idx="3" data-sphere="Education" class="orbit-orb skeuo-orb-active" style="left: 26.49%; top: 82.36%;">
-            <span class="orbit-label text-light-tertiary">Education</span>
-            <span class="orbit-name">Victorious Ed.</span>
-          </button>
-          <button type="button" data-orb-idx="4" data-sphere="Education" class="orbit-orb skeuo-orb" style="left: 11.96%; top: 37.64%;">
-            <span class="orbit-label text-light-tertiary">Education</span>
-            <span class="orbit-name">Imagine Me</span>
-          </button>
+          <div class="orbit-rotor">
+            <div class="orbit-anchor" style="left: 50%; top: 10%;">
+              <button type="button" data-orb-idx="0" data-sphere="Business" class="orbit-orb skeuo-orb">
+                <span class="orbit-label text-light-secondary">Business</span>
+                <span class="orbit-name">Air Save LTD</span>
+              </button>
+            </div>
+            <div class="orbit-anchor" style="left: 88.04%; top: 37.64%;">
+              <button type="button" data-orb-idx="1" data-sphere="Governance" class="orbit-orb skeuo-orb">
+                <span class="orbit-label text-light-primary">Governance</span>
+                <span class="orbit-name">Law Mentoring</span>
+              </button>
+            </div>
+            <div class="orbit-anchor" style="left: 73.51%; top: 82.36%;">
+              <button type="button" data-orb-idx="2" data-sphere="Business" class="orbit-orb skeuo-orb">
+                <span class="orbit-label text-light-secondary">Business</span>
+                <span class="orbit-name">P-Save Project</span>
+              </button>
+            </div>
+            <div class="orbit-anchor" style="left: 26.49%; top: 82.36%;">
+              <button type="button" data-orb-idx="3" data-sphere="Education" class="orbit-orb skeuo-orb-active">
+                <span class="orbit-label text-light-tertiary">Education</span>
+                <span class="orbit-name">Victorious Ed.</span>
+              </button>
+            </div>
+            <div class="orbit-anchor" style="left: 11.96%; top: 37.64%;">
+              <button type="button" data-orb-idx="4" data-sphere="Education" class="orbit-orb skeuo-orb">
+                <span class="orbit-label text-light-tertiary">Education</span>
+                <span class="orbit-name">Imagine Me</span>
+              </button>
+            </div>
+          </div>
 
           <svg viewBox="0 0 100 100" class="orbit-loader" aria-hidden="true">
             <circle cx="50" cy="50" r="48" fill="none" stroke="#E5E1E9" stroke-width="2"></circle>
@@ -683,6 +700,7 @@
 
       function setOrbitPaused(paused) {
         orbitPaused = paused;
+        $('orbit-stage').classList.toggle('is-paused', paused);
         toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
         toggleBtn.setAttribute('aria-label', paused ? 'Resume orbit' : 'Pause orbit');
         toggleBtn.setAttribute('title', paused ? 'Resume orbit' : 'Pause orbit');
