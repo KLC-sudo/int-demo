@@ -1,715 +1,431 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Institute for National Transformation — Sci-Fi Brutalist</title>
-  <style>
-    /* Widescreen responsive utilities */
-    .widescreen-container { max-width: 100%; width: 100%; margin: 0 auto; }
-    @media (min-width: 768px) { .widescreen-container { max-width: 90vw; } }
-    @media (min-width: 1024px) { .widescreen-container { max-width: 85vw; } }
-    @media (min-width: 1440px) { .widescreen-container { max-width: 1280px; } }
-    @media (min-width: 1920px) { .widescreen-container { max-width: 1400px; } }
-    /* Orbit responsive scaling */
-    .orbit-map { position: relative; width: 100%; max-width: 540px; margin: 0 auto; }
-    .orbit-map-inner { padding-bottom: 100%; position: relative; }
-    .orbit-ring-outer { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #1C1B20; }
-    .orbit-ring-inner { position: absolute; left: 50%; top: 50%; width: 75%; height: 75%; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed #787582; pointer-events: none; }
-    .orbit-center { position: absolute; left: 50%; top: 50%; width: 68%; height: 68%; transform: translate(-50%, -50%); z-index: 20; }
-    .orbit-orb { position: absolute; width: 22%; height: 22%; border-radius: 50%; border: 2px solid #1C1B20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; z-index: 10; transition: filter 150ms ease, outline 150ms ease; padding: 4px; }
-    @media (min-width: 640px) { .orbit-orb { width: 24%; height: 24%; } }
-    @media (min-width: 768px) { .orbit-orb { width: 26%; height: 26%; } }
-    .orb-label { font-size: 9px; line-height: 1.1; text-transform: uppercase; font-weight: 600; letter-spacing: 0.25px; }
-    .orb-name { font-size: 9px; line-height: 1.2; font-weight: 600; margin-top: 2px; }
-    @media (min-width: 640px) { .orb-label { font-size: 11px; } .orb-name { font-size: 11px; } }
-    .mock-img { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #180D63 0%, #2E2878 50%, #180D63 100%); color: #FFFFFF; font-family: 'Instrument Sans', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1px; text-align: center; border: 2px solid #1C1B20; overflow: hidden; }
-    .mock-img-alt { background: linear-gradient(135deg, #442B00 0%, #815500 50%, #442B00 100%); }
-    .mock-img-tertiary { background: linear-gradient(135deg, #002421 0%, #003C36 50%, #002421 100%); }
-    .mock-img-light { background: linear-gradient(135deg, #E5E1E9 0%, #F0ECF4 50%, #E5E1E9 100%); color: #1C1B20; }
-  </style>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'light-primary': '#180D63',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#2E2878',
-        'light-on-primary-container': '#E3DFFF',
-        'light-secondary': '#815500',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FDB647',
-        'light-on-secondary-container': '#442B00',
-        'light-tertiary': '#002421',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#003C36',
-        'light-on-tertiary-container': '#89F5E7',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FCF8FF',
-        'light-on-background': '#1C1B20',
-        'light-surface': '#FCF8FF',
-        'light-surface-dim': '#DCD8E0',
-        'light-surface-bright': '#FCF8FF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F6F2FA',
-        'light-surface-container': '#F0ECF4',
-        'light-surface-container-high': '#EBE7EE',
-        'light-surface-container-highest': '#E5E1E9',
-        'light-on-surface': '#1C1B20',
-        'light-surface-variant': '#E4E0EF',
-        'light-on-surface-variant': '#474551',
-        'light-outline': '#787582',
-        'light-outline-variant': '#C8C5D3',
-        'light-inverse-surface': '#313035',
-        'light-inverse-on-surface': '#F3EFF7',
-        'light-inverse-primary': '#C4C0FF',
-        'light-shadow': '#000000',
-        'light-scrim': '#000000',
-        'dark-primary': '#C4C0FF',
-        'dark-on-primary': '#2A2474',
-        'dark-primary-container': '#2E2878',
-        'dark-on-primary-container': '#E3DFFF',
-        'dark-secondary': '#FFB94D',
-        'dark-on-secondary': '#442B00',
-        'dark-secondary-container': '#C28412',
-        'dark-on-secondary-container': '#2D1B00',
-        'dark-tertiary': '#6BD8CB',
-        'dark-on-tertiary': '#003732',
-        'dark-tertiary-container': '#003C36',
-        'dark-on-tertiary-container': '#89F5E7',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#131318',
-        'dark-on-background': '#E5E1E9',
-        'dark-surface': '#131318',
-        'dark-surface-dim': '#131318',
-        'dark-surface-bright': '#3A383E',
-        'dark-surface-container-lowest': '#0E0E13',
-        'dark-surface-container-low': '#1C1B20',
-        'dark-surface-container': '#201F24',
-        'dark-surface-container-high': '#2A292F',
-        'dark-surface-container-highest': '#35343A',
-        'dark-on-surface': '#E5E1E9',
-        'dark-surface-variant': '#474551',
-        'dark-on-surface-variant': '#C8C5D3',
-        'dark-outline': '#928F9C',
-        'dark-outline-variant': '#474551',
-        'dark-inverse-surface': '#E5E1E9',
-        'dark-inverse-on-surface': '#313035',
-        'dark-inverse-primary': '#5954A5',
-        'dark-shadow': '#000000',
-        'dark-scrim': '#000000',
-      },
-      borderRadius: {
-        'sm': '0px',
-        'DEFAULT': '0px',
-        'md': '0px',
-        'lg': '0px',
-        'xl': '0px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Wix Madefor Display"', 'sans-serif'],
-        'headline': ['"Wix Madefor Display"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .brutal-shadow { box-shadow: 4px 4px 0 0 #180D63; } .brutal-shadow-amber { box-shadow: 4px 4px 0 0 #FDB647; } .btn-tactile { transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .btn-tactile:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 #180D63; } .btn-tactile:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #180D63; } .orbit-orb:hover { filter: brightness(1.05); outline: 3px solid #180D63; outline-offset: 2px; } .orbit-orb:active { filter: brightness(0.92); outline: 3px solid #FDB647; outline-offset: 0px; } .skeuo-orb { background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F0ECF4 42%, #C8C5D3 100%); box-shadow: inset -4px -6px 12px rgba(24, 13, 99, 0.16), inset 3px 4px 8px rgba(255, 255, 255, 0.9), 4px 6px 0 0 #1C1B20; } .skeuo-orb-active { background: radial-gradient(circle at 32% 28%, #FFEEDC 0%, #FDB647 55%, #C28412 100%); box-shadow: inset -4px -6px 12px rgba(68, 43, 0, 0.25), inset 3px 4px 8px rgba(255, 255, 255, 0.85), 4px 6px 0 0 #180D63; } .skeuo-core { background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FCF8FF 58%, #E5E1E9 100%); box-shadow: inset -8px -12px 24px rgba(24, 13, 99, 0.10), inset 6px 8px 16px rgba(255, 255, 255, 0.95), 0 6px 18px rgba(24, 13, 99, 0.14); } #reflection-modal.is-open { opacity: 1; pointer-events: auto; } #reflection-modal.is-open #reflection-modal-panel { opacity: 1; transform: translateY(0) scale(1); }</style>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#180D63',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#2E2878',
+            'light-on-primary-container': '#E3DFFF',
+            'light-secondary': '#815500',
+            'light-secondary-container': '#FDB647',
+            'light-on-secondary-container': '#442B00',
+            'light-tertiary': '#002421',
+            'light-tertiary-container': '#003C36',
+            'light-on-tertiary-container': '#89F5E7',
+            'light-surface': '#FCF8FF',
+            'light-on-surface': '#1C1B20',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F6F2FA',
+            'light-surface-container': '#F0ECF4',
+            'light-on-surface-variant': '#474551',
+            'light-outline': '#787582',
+            'light-inverse-surface': '#313035',
+            'light-inverse-on-surface': '#F3EFF7'
+          },
+          borderRadius: { DEFAULT: '0px', none: '0px' },
+          fontFamily: {
+            display: ['"Wix Madefor Display"', 'sans-serif'],
+            headline: ['"Wix Madefor Display"', 'sans-serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            label: ['"Instrument Sans"', 'sans-serif']
+          },
+          fontSize: {
+            'display-lg': ['clamp(2rem, 4vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'headline-lg': ['clamp(1.75rem, 3vw, 2.25rem)', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-sm': ['1.375rem', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['1.125rem', { lineHeight: '1.45', fontWeight: '600' }],
+            'body-lg': ['1rem', { lineHeight: '1.625', fontWeight: '400' }],
+            'body-md': ['0.875rem', { lineHeight: '1.6', fontWeight: '400' }],
+            'label-lg': ['0.875rem', { lineHeight: '1.4', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['0.75rem', { lineHeight: '1.35', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['0.6875rem', { lineHeight: '1.4', letterSpacing: '0.5px', fontWeight: '500' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1; overflow: hidden; vertical-align: middle; font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; }
+    .btn-tactile { transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+    .btn-tactile:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 #180D63; }
+    .btn-tactile:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #180D63; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #180D63; }
+    .brutal-shadow-amber { box-shadow: 4px 4px 0 0 #FDB647; }
+
+    /* Mock image placeholders */
+    .mock { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; padding: 16px; text-align: center; color: #FFFFFF; background: linear-gradient(135deg, #180D63 0%, #2E2878 55%, #180D63 100%); font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; overflow: hidden; }
+    .mock::before { content: ''; position: absolute; inset: 12px; border: 1px dashed rgba(255,255,255,0.35); pointer-events: none; }
+    .mock small { font-family: 'Instrument Sans', sans-serif; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.75; font-weight: 500; }
+    .mock-gold { background: linear-gradient(135deg, #442B00 0%, #815500 55%, #442B00 100%); }
+    .mock-teal { background: linear-gradient(135deg, #002421 0%, #003C36 55%, #002421 100%); }
+    .mock-slate { background: linear-gradient(135deg, #313035 0%, #474551 55%, #313035 100%); }
+
+    /* Hero slideshow */
+    .hero-track { position: absolute; inset: 0; display: flex; width: 300%; transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-slide { width: 33.3333%; height: 100%; flex-shrink: 0; }
+    .hero-dot { height: 12px; width: 16px; border: 1px solid #180D63; background: rgba(255,255,255,0.25); position: relative; overflow: hidden; transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+    .hero-dot.is-active { width: 48px; }
+    .hero-dot-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #FDB647; }
+
+    /* Alumni carousel */
+    .alumni-track { display: flex; width: 300%; transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .alumni-page { width: 33.3333%; flex-shrink: 0; }
+    .alumni-seeker { position: relative; flex: 1; height: 12px; border: 2px solid #1C1B20; background: #FFFFFF; overflow: hidden; cursor: pointer; }
+    .alumni-seeker-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #180D63; }
+
+    /* Orbit */
+    .orbit-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto; }
+    .orbit-ring { position: absolute; inset: 0; border: 2px solid #1C1B20; border-radius: 9999px; }
+    .orbit-dash { position: absolute; inset: 13%; border: 1px dashed #787582; border-radius: 9999px; pointer-events: none; }
+    .orbit-orb { position: absolute; width: 22%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8%; border: 2px solid #1C1B20; border-radius: 9999px; cursor: pointer; z-index: 10; transition: opacity 200ms ease, filter 150ms ease; }
+    .orbit-orb:hover { filter: brightness(1.05); outline: 3px solid #180D63; outline-offset: 2px; }
+    .orbit-orb.is-dim { opacity: 0.3; }
+    .orbit-label { font-family: 'Instrument Sans', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.2; }
+    .orbit-name { font-family: 'Wix Madefor Display', sans-serif; font-size: 10px; font-weight: 600; line-height: 1.2; margin-top: 2px; color: #1C1B20; }
+    @media (min-width: 640px) { .orbit-label { font-size: 11px; } .orbit-name { font-size: 12px; } }
+    .orbit-core { position: absolute; left: 50%; top: 50%; width: 60%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); z-index: 20; }
+    .orbit-loader { position: absolute; left: 50%; top: 50%; width: 68%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); pointer-events: none; }
+
+    .skeuo-orb { background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F0ECF4 42%, #C8C5D3 100%); box-shadow: inset -4px -6px 12px rgba(24,13,99,0.16), inset 3px 4px 8px rgba(255,255,255,0.9), 4px 6px 0 0 #1C1B20; }
+    .skeuo-orb-active { background: radial-gradient(circle at 32% 28%, #FFEEDC 0%, #FDB647 55%, #C28412 100%); box-shadow: inset -4px -6px 12px rgba(68,43,0,0.25), inset 3px 4px 8px rgba(255,255,255,0.85), 4px 6px 0 0 #180D63; }
+    .skeuo-core { background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FCF8FF 58%, #E5E1E9 100%); box-shadow: inset -8px -12px 24px rgba(24,13,99,0.10), inset 6px 8px 16px rgba(255,255,255,0.95), 0 6px 18px rgba(24,13,99,0.14); }
+
+    /* Reflection modal */
+    #reflection-modal { opacity: 0; pointer-events: none; transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    #reflection-modal.is-open { opacity: 1; pointer-events: auto; }
+    #reflection-modal-panel { transform: translateY(20px) scale(0.95); opacity: 0; transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    #reflection-modal.is-open #reflection-modal-panel { transform: translateY(0) scale(1); opacity: 1; }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- HUD Telemetry Bar -->
-    <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-on-surface">
-      <div class="widescreen-container mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-6">
-          <span class="font-label text-label-sm uppercase text-light-secondary-container" data-design-text-token="label-sm">INT // UGANDA</span>
-          <a href="tel:+256780267541" class="font-label text-label-sm tabular-nums text-light-inverse-on-surface hover:text-light-secondary-container" data-design-text-token="label-sm">+256 780 267 541</a>
-          <a href="mailto:intuganda@gmail.com" class="hidden sm:inline font-label text-label-sm text-light-inverse-on-surface hover:text-light-secondary-container" data-design-text-token="label-sm">intuganda@gmail.com</a>
-        </div>
-        <div class="flex items-center gap-3">
-          <a href="#login" class="btn-tactile px-3 py-0.5 rounded-none border border-light-inverse-on-surface font-label text-label-sm uppercase hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-light-secondary-container" data-design-text-token="label-sm">Login</a>
-        </div>
+  <!-- HUD telemetry bar -->
+  <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-on-surface">
+    <div class="max-w-[1440px] mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <span class="font-label text-label-sm uppercase text-light-secondary-container">INT // UGANDA</span>
+        <a href="tel:+256780267541" class="font-label text-label-sm tabular-nums hover:text-light-secondary-container">+256 780 267 541</a>
+        <a href="mailto:intuganda@gmail.com" class="hidden sm:inline font-label text-label-sm hover:text-light-secondary-container">intuganda@gmail.com</a>
       </div>
+      <a href="#login" class="btn-tactile px-3 py-0.5 border border-light-inverse-on-surface font-label text-label-sm uppercase hover:bg-light-secondary-container hover:text-light-on-secondary-container">Login</a>
     </div>
-
-    <!-- Structural Modular Header -->
-    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-on-surface">
-      <div class="widescreen-container mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <a href="#home" class="lg:col-span-4 px-6 py-4 flex items-center gap-3 border-b-2 lg:border-b-0 lg:border-r-2 border-light-on-surface">
-          <div class="w-10 h-10 rounded-none bg-light-primary border-2 border-light-on-surface flex items-center justify-center text-light-on-primary shrink-0">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
-              <path d="M12 3C9.5 6 9.5 18 12 21M12 3C14.5 6 14.5 18 12 21M3.5 12H20.5" stroke="currentColor" stroke-width="1.75"></path>
-            </svg>
-          </div>
-          <span class="font-headline text-title-lg text-light-primary leading-tight" data-design-text-token="title-lg">Institute for National Transformation</span>
-        </a>
-
-        <nav aria-label="Primary navigation" class="lg:col-span-8 px-6 py-3 hidden lg:flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1">
-            <a href="#home" class="btn-tactile px-3 py-2 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-md uppercase" data-design-text-token="label-md">Home</a>
-            <a href="#about" class="btn-tactile px-3 py-2 rounded-none text-light-on-surface hover:bg-light-surface-container-low hover:border-light-on-surface font-label text-label-md uppercase" data-design-text-token="label-md">About Us</a>
-            <a href="#courses" class="btn-tactile px-3 py-2 rounded-none text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md uppercase" data-design-text-token="label-md">Courses</a>
-            <a href="#blog" class="btn-tactile px-3 py-2 rounded-none text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md uppercase" data-design-text-token="label-md">Blog</a>
-            <a href="#newsletters" class="btn-tactile px-3 py-2 rounded-none text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md uppercase" data-design-text-token="label-md">Newsletters</a>
-            <a href="#contact" class="btn-tactile px-3 py-2 rounded-none text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md uppercase" data-design-text-token="label-md">Contact Us</a>
-          </div>
-          <a href="#oakseed" class="btn-tactile px-4 py-2 rounded-none border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase" data-design-text-token="label-md">Oakseed</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="flex-1">
-
-      <!-- Sci-Fi Brutalist Command Hero -->
-      <section id="home" class="border-b-2 border-light-on-surface bg-light-surface">
-        <div class="widescreen-container mx-auto grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left Command Module -->
-          <div class="lg:col-span-6 bg-light-primary text-light-on-primary p-8 lg:p-12 flex flex-col justify-between gap-8 border-b-2 lg:border-b-0 lg:border-r-2 border-light-on-surface">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-none border border-light-secondary-container text-light-secondary-container font-label text-label-sm uppercase" data-design-text-token="label-sm">DIRECTIVE // NATIONAL TRANSFORMATION</span>
-              <div class="w-14 h-9 rounded-none overflow-hidden border-2 border-light-on-surface">
-                <svg viewBox="0 0 120 80" class="w-full h-full" aria-label="Flag of Uganda">
-                  <rect y="0" width="120" height="13.33" fill="#1C1B20"></rect>
-                  <rect y="13.33" width="120" height="13.33" fill="#FDB647"></rect>
-                  <rect y="26.66" width="120" height="13.33" fill="#BA1A1A"></rect>
-                  <rect y="40" width="120" height="13.33" fill="#1C1B20"></rect>
-                  <rect y="53.33" width="120" height="13.33" fill="#FDB647"></rect>
-                  <rect y="66.66" width="120" height="13.34" fill="#BA1A1A"></rect>
-                  <circle cx="60" cy="40" r="13" fill="#FFFFFF"></circle>
-                  <circle cx="60" cy="40" r="5" fill="#1C1B20"></circle>
-                </svg>
-              </div>
-            </div>
-
-            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
-              Grooming Value-Based, No-Excuse Leaders for National Transformation
-            </h1>
-
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-light-on-primary/30">
-              <a href="#courses" class="group btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-none border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-lowest hover:text-light-primary brutal-shadow-amber font-label text-label-lg">
-                <span data-design-text-token="label-lg">Get Course Details</span>
-                <span class="material-symbols-outlined text-title-lg transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5" aria-hidden="true">arrow_forward</span>
-              </a>
-              <div class="flex items-center gap-2" role="tablist" aria-label="Transformation spheres">
-                <button id="hero-prev-btn" type="button" aria-label="Previous slide" class="btn-tactile inline-flex items-center justify-center w-7 h-7 rounded-none border border-light-on-primary/70 bg-light-on-primary/15 text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-light-on-surface">
-                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_left</span>
-                </button>
-                <button type="button" data-sphere-idx="0" aria-label="Education sphere" class="sphere-dot btn-tactile relative w-12 h-3 rounded-none border border-light-on-surface bg-light-on-primary/25 overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-                  <span class="hero-dot-fill block h-full w-0 bg-light-secondary-container"></span>
-                </button>
-                <button type="button" data-sphere-idx="1" aria-label="Governance sphere" class="sphere-dot btn-tactile relative w-4 h-3 rounded-none border border-light-on-primary/70 bg-light-on-primary/25 hover:bg-light-secondary-container/60 overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-                  <span class="hero-dot-fill block h-full w-0 bg-light-secondary-container"></span>
-                </button>
-                <button type="button" data-sphere-idx="2" aria-label="Business sphere" class="sphere-dot btn-tactile relative w-4 h-3 rounded-none border border-light-on-primary/70 bg-light-on-primary/25 hover:bg-light-secondary-container/60 overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-                  <span class="hero-dot-fill block h-full w-0 bg-light-secondary-container"></span>
-                </button>
-                <button id="hero-next-btn" type="button" aria-label="Next slide" class="btn-tactile inline-flex items-center justify-center w-7 h-7 rounded-none border border-light-on-primary/70 bg-light-on-primary/15 text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-light-on-surface">
-                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Visual Slideshow & Docked Sphere Readout -->
-          <div class="lg:col-span-6 flex flex-col">
-            <div class="relative flex-1 min-h-72 max-h-[380px] border-b-2 border-light-on-surface overflow-hidden">
-              <div id="hero-slide-track" class="flex w-full h-full transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-                <div class="mock-img w-full h-full shrink-0 text-body-lg p-4" aria-label="Monumental neo-brutalist civic academy">CIVIC ACADEMY<br><span class="text-label-sm opacity-70">National Transformation Campus</span></div>
-                <div class="mock-img mock-img-alt w-full h-full shrink-0 text-body-lg p-4" aria-label="Executive leadership fellows in governance dialogue">GOVERNANCE DIALOGUE<br><span class="text-label-sm opacity-70">Leadership Fellows in Session</span></div>
-                <div class="mock-img mock-img-tertiary w-full h-full shrink-0 text-body-lg p-4" aria-label="East African leaders collaborating on enterprise">ENTERPRISE COLLABORATION<br><span class="text-label-sm opacity-70">Community &amp; Business Leaders</span></div>
-              </div>
-            </div>
-            <div id="hero-sphere-readout" class="p-8 bg-light-surface-container-lowest flex flex-col gap-2 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-              <span id="hero-sphere-tag" class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Sphere Spotlight · Education</span>
-              <h2 id="hero-sphere-title" class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">
-                Transformation in the education sphere
-              </h2>
-              <p id="hero-sphere-body" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Quality education, beginning with primary education, is fundamental to endow individuals with the capacity to successfully pursue their private goals while contributing to national transformation.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- What Our Alumni Say: Eased 3-Card Carousel with Pill Metadata & Seeker Loader -->
-      <section id="alumni-section" class="bg-light-surface-container-low border-b-2 border-light-on-surface">
-        <div class="widescreen-container mx-auto">
-          <div class="px-6 py-8 border-b-2 border-light-on-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">What our alumni say</h2>
-          </div>
-
-          <div class="overflow-hidden w-full">
-            <div id="alumni-track" class="flex transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-              <!-- Page 1 (01 - 03) -->
-              <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-light-on-surface bg-light-surface-container-lowest">
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#180D63]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">01 // GOVERNANCE</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">VA</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Professor Vincent Anigbogu</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 1</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Governance</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “The name of the Institute was changed from Institute for Leadership and Management to Institute for National Transformation (INT) to reflect our deeper mandate for societal renewal.”
-                    </p>
-                  </div>
-                  <a href="#alumni-vincent" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#FDB647]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">02 // BUSINESS</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">EP</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Ephraim</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 8</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Business</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “I got to understand that I am an implementer and that I work best in situations in which I know my values anchor every strategic decision I make.”
-                    </p>
-                  </div>
-                  <a href="#alumni-ephraim" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#795266]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-tertiary" data-design-text-token="label-sm">03 // MEDIA</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">PK</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Phyllis N. Katana</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 12</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Media</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “As I engage with the programme, I learned that I am a solution-bearer in media. The burden is God-given, and the tools here equip us to act.”
-                    </p>
-                  </div>
-                  <a href="#alumni-phyllis" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-              </div>
-
-              <!-- Page 2 (04 - 06) -->
-              <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-light-on-surface bg-light-surface-container-lowest">
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#FDB647]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">04 // BUSINESS</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">HD</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Henry Damulira</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 15</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Business</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “Financial inclusion begins when communities trust both the platform and the people stewarding their savings for long-term resilience.”
-                    </p>
-                  </div>
-                  <a href="#alumni-henry" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#180D63]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">05 // GOVERNANCE</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">DR</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Daniel Ronald Ruhweza</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 11</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Governance</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “The Oakseed fellowship challenged us to refocus young legal minds away from inward ambition toward principled civic stewardship.”
-                    </p>
-                  </div>
-                  <a href="#alumni-daniel" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#312D81]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">06 // EDUCATION</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">BB</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Dr. Barbara Ofwono Buyondo</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 5</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Education</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “Values-driven education equips young Ugandans with both the character and the academic competence to rebuild lasting institutions.”
-                    </p>
-                  </div>
-                  <a href="#alumni-barbara" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-              </div>
-
-              <!-- Page 3 (07 - 09) -->
-              <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-light-on-surface bg-light-surface-container-lowest">
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#FDB647]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">07 // BUSINESS</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">EO</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Elijah Omagor</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 14</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Business</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “Microfinance rooted in integrity transforms entire rural households, turning everyday enterprise into sustainable community growth.”
-                    </p>
-                  </div>
-                  <a href="#alumni-elijah" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#312D81]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">08 // EDUCATION</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">JM</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Joan Mugenzi</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 3</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Education</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “Mentoring youth with practical leadership frameworks turns passive potential into courageous, accountable community action.”
-                    </p>
-                  </div>
-                  <a href="#alumni-joan" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-
-                <article class="group p-8 flex flex-col justify-between gap-6 transition-all duration-state-change hover:bg-light-surface-container-low hover:shadow-[inset_0_4px_0_0_#795266]">
-                  <div class="flex flex-col gap-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-label text-label-sm uppercase text-light-tertiary" data-design-text-token="label-sm">09 // MEDIA</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                      <div class="w-14 h-14 rounded-none border-2 border-light-on-surface bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">GN</div>
-                      <div class="flex flex-col gap-1.5">
-                        <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Grace Nabakooza</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 19</span>
-                          <span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Media</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                      “Truth-telling in public media requires moral courage anchored in a clear, no-excuse vision for national renewal.”
-                    </p>
-                  </div>
-                  <a href="#alumni-grace" class="read-reflection-btn btn-tactile inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Read full reflection →</a>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subtle Segmented Seeker Loader Bar -->
-          <div class="px-6 py-4 border-t-2 border-light-on-surface bg-light-surface-container-low flex items-center justify-between gap-4">
-            <div class="flex-1 flex items-center gap-3" role="tablist" aria-label="Alumni testimonial groups">
-              <button type="button" data-alumni-page="0" aria-selected="true" aria-label="Show alumni group 1 of 3" class="alumni-seeker-btn btn-tactile group relative flex-1 h-3 rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest hover:bg-light-secondary-container/40 hover:border-light-primary overflow-hidden cursor-pointer">
-                <span class="alumni-seeker-fill block h-full w-0 bg-light-primary"></span>
-              </button>
-              <button type="button" data-alumni-page="1" aria-selected="false" aria-label="Show alumni group 2 of 3" class="alumni-seeker-btn btn-tactile group relative flex-1 h-3 rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest hover:bg-light-secondary-container/40 hover:border-light-primary overflow-hidden cursor-pointer">
-                <span class="alumni-seeker-fill block h-full w-0 bg-light-primary"></span>
-              </button>
-              <button type="button" data-alumni-page="2" aria-selected="false" aria-label="Show alumni group 3 of 3" class="alumni-seeker-btn btn-tactile group relative flex-1 h-3 rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest hover:bg-light-secondary-container/40 hover:border-light-primary overflow-hidden cursor-pointer">
-                <span class="alumni-seeker-fill block h-full w-0 bg-light-primary"></span>
-              </button>
-            </div>
-            <span id="alumni-page-indicator" class="font-label text-label-sm tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="label-sm">01 / 03</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Alumni Projects: Minimalist Skeuomorphic Spherical Orbit -->
-      <section class="bg-light-surface py-16 border-b-2 border-light-on-surface">
-        <div class="widescreen-container mx-auto px-6">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div class="max-w-prose">
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Alumni Projects</h2>
-              <p class="font-body text-body-lg text-light-on-surface-variant mt-3" data-design-text-token="body-lg">
-                Everyone who participates in the Oak Seed Executive Leadership Course is helped, during the six-month duration of the course, to write a project proposal that expresses the burden they have for one of the spheres of influence in society.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" data-filter="all" aria-pressed="true" class="project-filter-btn btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">All Spheres</button>
-              <button type="button" data-filter="Business" aria-pressed="false" class="project-filter-btn btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Business</button>
-              <button type="button" data-filter="Governance" aria-pressed="false" class="project-filter-btn btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Governance</button>
-              <button type="button" data-filter="Education" aria-pressed="false" class="project-filter-btn btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Education</button>
-            </div>
-          </div>
-
-          <!-- Spherical Border Interactive Stage (Responsive) -->
-          <div id="orbit-stage" class="relative w-full flex flex-col items-center justify-center gap-6 md:gap-0">
-            <!-- Map container: percentage-based so it scales with viewport -->
-            <div class="orbit-map w-full max-w-[95vw] sm:max-w-[540px]">
-              <div class="orbit-map-inner">
-                <!-- Outer ring -->
-                <div class="hidden md:block orbit-ring-outer"></div>
-                <!-- Inner dashed ring -->
-                <div class="hidden md:block orbit-ring-inner"></div>
-
-                <!-- Orbs positioned using percentage coordinates -->
-                <button type="button" data-orb-idx="0" data-sphere="Business" style="left: 50%; top: 0%;" class="orbit-orb skeuo-orb">
-                  <span class="orb-label text-light-on-secondary-container">Business</span>
-                  <span class="orb-name text-light-on-surface">Air Save LTD</span>
-                </button>
-                <button type="button" data-orb-idx="1" data-sphere="Governance" style="left: 97.55%; top: 34.55%;" class="orbit-orb skeuo-orb">
-                  <span class="orb-label text-light-primary">Governance</span>
-                  <span class="orb-name text-light-on-surface">Law Mentoring</span>
-                </button>
-                <button type="button" data-orb-idx="2" data-sphere="Business" style="left: 79.39%; top: 90.45%;" class="orbit-orb skeuo-orb">
-                  <span class="orb-label text-light-secondary">Business</span>
-                  <span class="orb-name text-light-on-surface">P-Save Project</span>
-                </button>
-                <button type="button" data-orb-idx="3" data-sphere="Education" style="left: 20.61%; top: 90.45%;" class="orbit-orb skeuo-orb-active">
-                  <span class="orb-label text-light-tertiary">Education</span>
-                  <span class="orb-name text-light-on-surface">Victorious Ed.</span>
-                </button>
-                <button type="button" data-orb-idx="4" data-sphere="Education" style="left: 2.45%; top: 34.55%;" class="orbit-orb skeuo-orb">
-                  <span class="orb-label text-light-tertiary">Education</span>
-                  <span class="orb-name text-light-on-surface">Imagine Me</span>
-                </button>
-
-                <!-- Central Core Sphere + Radial Progress Loader -->
-                <div class="orbit-center flex items-center justify-center">
-                  <svg viewBox="0 0 100 100" class="hidden md:block absolute inset-0 w-full h-full -rotate-90 pointer-events-none" aria-hidden="true">
-                    <circle cx="50" cy="50" r="48" fill="none" stroke="#E5E1E9" stroke-width="3"></circle>
-                    <circle id="radial-loader-ring" cx="50" cy="50" r="48" fill="none" stroke="#180D63" stroke-width="3" stroke-linecap="butt" stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
-                  </svg>
-                  <article class="relative w-full h-full rounded-none md:rounded-full border-2 border-light-on-surface skeuo-core p-3 sm:p-5 md:p-6 flex flex-col items-center justify-center text-center gap-1 md:gap-2">
-                    <span id="orb-code" class="px-2 py-0.5 rounded-none bg-light-secondary-container text-light-on-secondary-container font-label text-[9px] md:text-label-sm uppercase" data-design-text-token="label-sm">PRJ-04 // Education</span>
-                    <h3 id="orb-title" class="font-headline text-sm md:text-headline-sm text-light-primary leading-tight" data-design-text-token="headline-sm">Victorious Education Services</h3>
-                    <p id="orb-body" class="font-body text-[11px] md:text-body-md text-light-on-surface-variant text-pretty leading-tight" data-design-text-token="body-md">Started in 1999 as a Kindergarten with 30 children and 3 staff members, growing into a values-driven primary and secondary learning network.</p>
-                    <p id="orb-author" class="font-label text-[10px] md:text-label-md text-light-on-surface pt-1 md:pt-2 border-t-2 border-light-on-surface" data-design-text-token="label-md">Education by Dr. Barbara Ofwono Buyondo</p>
-                    <button id="orbit-toggle-btn" type="button" aria-pressed="false" aria-label="Pause orbit" title="Pause orbit" class="btn-tactile mt-0.5 md:mt-1 inline-flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded-none border-2 border-light-on-surface bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface">
-                      <span id="orbit-toggle-icon" class="material-symbols-outlined text-sm md:text-title-lg" aria-hidden="true">pause</span>
-                    </button>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Courses & Blog Command Modules -->
-      <section id="courses" class="bg-light-surface-container-low py-16">
-        <div class="widescreen-container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div class="lg:col-span-7 flex flex-col">
-            <article class="flex-1 flex flex-col rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow overflow-hidden">
-              <div class="px-6 py-3 bg-light-primary text-light-on-primary border-b-2 border-light-on-surface flex items-center justify-between">
-                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">PROGRAM // OAKSEED FELLOWSHIP</span>
-                <span class="font-label text-label-sm uppercase text-light-secondary-container" data-design-text-token="label-sm">Flagship 6-Month Fellowship</span>
-              </div>
-              <div class="h-64 border-b-2 border-light-on-surface overflow-hidden">
-                <div class="w-full h-full mock-img text-body-lg" aria-label="Futuristic brutalist executive command amphitheater">EXECUTIVE COMMAND<br><span class="text-label-sm opacity-70">Leadership Amphitheater</span></div>
-              </div>
-              <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex flex-col gap-2">
-                  <h2 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">The Oakseed Executive Leadership Course</h2>
-                  <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
-                    Equipping senior professionals, public servants, and entrepreneurs with ethical frameworks and a concrete societal transformation project.
-                  </p>
-                </div>
-                <a href="#oakseed-details" class="btn-tactile shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">Explore Course</a>
-              </div>
-            </article>
-          </div>
-
-          <div id="blog" class="lg:col-span-5 flex flex-col">
-            <article class="flex-1 flex flex-col justify-between rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow overflow-hidden">
-              <div class="px-6 py-3 bg-light-secondary-container text-light-on-secondary-container border-b-2 border-light-on-surface">
-                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">DISPATCH // FROM THE BLOG</span>
-              </div>
-              <div class="p-6 flex flex-col justify-between flex-1 gap-6">
-                <div class="flex flex-col gap-3">
-                  <span class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Featured Essay</span>
-                  <h2 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Dangers Looming On The Horizon</h2>
-                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                    While being optimistic about the next 50 years of Uganda, it is prudent to explore what could happen if we do not wake up to the realities that we are facing as a nation today.
-                  </p>
-                </div>
-                <div class="flex flex-col gap-3 pt-4 border-t-2 border-light-on-surface">
-                  <a href="#blog-eagle-air" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">› The distinct change in the engine sound of the huge new Ugandan “Eagle Air” plane...</a>
-                  <a href="#blog-followup" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">› As a follow up to my previous article I felt it was imperative that I...</a>
-                  <a href="#blog-dangers" class="btn-tactile mt-2 inline-flex items-center gap-2 w-fit px-5 py-2.5 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">Read More →</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface py-14 border-t-2 border-light-on-surface">
-      <div class="widescreen-container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div class="flex flex-col gap-3">
-          <h3 class="font-headline text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">About Us</h3>
-          <p class="font-body text-body-md text-light-inverse-on-surface/80" data-design-text-token="body-md">
-            The Institute for National Transformation (INT) was formed in Nigeria in November 2005 and registered as a non-profit company in November 2007. It was registered in Uganda as a non-governmental organization in November 2008. The INT mandate is to develop leaders with the mindset to transform their organizations, communities and nations.
-          </p>
-        </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="font-headline text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">From the Blog</h3>
-          <ul class="flex flex-col gap-2">
-            <li><a href="#blog-dangers" class="font-body text-body-md text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface" data-design-text-token="body-md">While being optimistic about the next 50 years of Uganda, it is prudent to explore...</a></li>
-            <li><a href="#blog-eagle-air" class="font-body text-body-md text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface" data-design-text-token="body-md">The distinct change in the engine sound of the huge new Ugandan “Eagle Air” plane...</a></li>
-            <li><a href="#blog-followup" class="font-body text-body-md text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface" data-design-text-token="body-md">As a follow up to my previous article I felt it was imperative that I...</a></li>
-          </ul>
-        </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="font-headline text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">Contact Us</h3>
-          <p class="font-body text-body-md text-light-inverse-on-surface" data-design-text-token="body-md">Institute for National Transformation</p>
-          <p class="font-body text-body-md text-light-inverse-on-surface/80 tabular-nums" data-design-text-token="body-md">Telephone: +256 782 887655 / +256 780 267 541 / +256 700 637 652</p>
-          <p class="font-body text-body-md text-light-inverse-on-surface/80" data-design-text-token="body-md">Email: intuganda@gmail.com</p>
-        </div>
-      </div>
-    </footer>
-
   </div>
 
-  <!-- Eased Alumni Reflection Modal -->
-  <div id="reflection-modal" role="dialog" aria-modal="true" aria-labelledby="modal-alumni-name" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-light-on-surface/65 opacity-0 pointer-events-none transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-    <div id="reflection-modal-panel" class="w-full max-w-2xl rounded-none border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow transform translate-y-5 scale-95 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-on-surface">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-stretch justify-between">
+      <a href="#home" class="px-4 md:px-8 py-4 flex items-center gap-3 lg:border-r-2 border-light-on-surface">
+        <div class="w-10 h-10 bg-light-primary border-2 border-light-on-surface flex items-center justify-center text-light-on-primary shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M12 3C9.5 6 9.5 18 12 21M12 3C14.5 6 14.5 18 12 21M3.5 12H20.5" stroke="currentColor" stroke-width="1.75"></path>
+          </svg>
+        </div>
+        <span class="font-headline text-title-lg text-light-primary leading-tight">Institute for National Transformation</span>
+      </a>
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-between flex-1 gap-2 px-4 md:px-8 py-3">
+        <div class="flex flex-wrap items-center gap-1">
+          <a href="#home" class="btn-tactile px-3 py-2 border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-md uppercase">Home</a>
+          <a href="#about" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">About Us</a>
+          <a href="#courses" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">Courses</a>
+          <a href="#blog" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">Blog</a>
+          <a href="#newsletters" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">Newsletters</a>
+          <a href="#contact" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">Contact Us</a>
+        </div>
+        <a href="#oakseed" class="btn-tactile px-4 py-2 border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase">Oakseed</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section id="home" class="border-b-2 border-light-on-surface bg-light-surface">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+        <!-- Command module -->
+        <div class="bg-light-primary text-light-on-primary p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 border-b-2 lg:border-b-0 lg:border-r-2 border-light-on-surface">
+          <div class="flex items-start justify-between gap-4">
+            <span class="px-3 py-1 border border-light-secondary-container text-light-secondary-container font-label text-label-sm uppercase">DIRECTIVE // NATIONAL TRANSFORMATION</span>
+            <div class="w-12 h-8 sm:w-14 sm:h-9 border-2 border-light-on-surface overflow-hidden shrink-0">
+              <svg viewBox="0 0 120 80" class="w-full h-full" aria-label="Flag of Uganda">
+                <rect y="0" width="120" height="13.33" fill="#1C1B20"></rect>
+                <rect y="13.33" width="120" height="13.33" fill="#FDB647"></rect>
+                <rect y="26.66" width="120" height="13.33" fill="#BA1A1A"></rect>
+                <rect y="40" width="120" height="13.33" fill="#1C1B20"></rect>
+                <rect y="53.33" width="120" height="13.33" fill="#FDB647"></rect>
+                <rect y="66.66" width="120" height="13.34" fill="#BA1A1A"></rect>
+                <circle cx="60" cy="40" r="13" fill="#FFFFFF"></circle>
+                <circle cx="60" cy="40" r="5" fill="#1C1B20"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="font-display text-display-lg text-light-on-primary">Grooming Value-Based, No-Excuse Leaders for National Transformation</h1>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-light-on-primary/30">
+            <a href="#courses" class="group btn-tactile inline-flex items-center gap-2 px-6 py-3 border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-lowest hover:text-light-primary brutal-shadow-amber font-label text-label-lg">
+              <span>Get Course Details</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+            <div class="flex items-center gap-2" role="group" aria-label="Hero slide controls">
+              <button id="hero-prev-btn" type="button" aria-label="Previous slide" class="btn-tactile inline-flex items-center justify-center w-8 h-8 border border-light-on-primary/70 bg-light-on-primary/15 hover:bg-light-secondary-container hover:text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_left</span>
+              </button>
+              <div id="hero-dots" class="flex items-center gap-2"></div>
+              <button id="hero-next-btn" type="button" aria-label="Next slide" class="btn-tactile inline-flex items-center justify-center w-8 h-8 border border-light-on-primary/70 bg-light-on-primary/15 hover:bg-light-secondary-container hover:text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slideshow + readout -->
+        <div class="flex flex-col min-w-0">
+          <div class="relative h-64 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-[320px] border-b-2 border-light-on-surface overflow-hidden">
+            <div id="hero-track" class="hero-track">
+              <div class="hero-slide"><div class="mock">PLACEHOLDER<span class="text-xl">Civic Academy</span><small>Monumental campus · mock image</small></div></div>
+              <div class="hero-slide"><div class="mock mock-gold">PLACEHOLDER<span class="text-xl">Governance Dialogue</span><small>Leadership fellows · mock image</small></div></div>
+              <div class="hero-slide"><div class="mock mock-teal">PLACEHOLDER<span class="text-xl">Enterprise Collaboration</span><small>Community &amp; business · mock image</small></div></div>
+            </div>
+          </div>
+          <div id="hero-readout" class="p-6 sm:p-8 bg-light-surface-container-lowest flex flex-col gap-2 transition-opacity duration-300">
+            <span id="hero-sphere-tag" class="font-label text-label-md text-light-secondary uppercase">Sphere Spotlight · Education</span>
+            <h2 id="hero-sphere-title" class="font-headline text-title-lg text-light-primary">Transformation in the education sphere</h2>
+            <p id="hero-sphere-body" class="font-body text-body-md text-light-on-surface-variant">Quality education, beginning with primary education, is fundamental to endow individuals with the capacity to successfully pursue their private goals while contributing to national transformation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alumni testimonials -->
+    <section id="alumni-section" class="bg-light-surface-container-low border-b-2 border-light-on-surface">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="px-4 sm:px-6 lg:px-8 py-8 border-b-2 border-light-on-surface">
+          <h2 class="font-headline text-headline-lg text-light-primary">What our alumni say</h2>
+        </div>
+        <div class="overflow-hidden">
+          <div id="alumni-track" class="alumni-track"></div>
+        </div>
+        <div class="px-4 sm:px-6 lg:px-8 py-4 border-t-2 border-light-on-surface bg-light-surface-container-low flex items-center gap-4">
+          <div id="alumni-seekers" class="flex-1 flex items-center gap-3" role="tablist" aria-label="Alumni testimonial groups"></div>
+          <span id="alumni-page-indicator" class="font-label text-label-sm tabular-nums text-light-on-surface-variant shrink-0">01 / 03</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alumni projects -->
+    <section class="bg-light-surface py-12 lg:py-16 border-b-2 border-light-on-surface">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-primary">Alumni Projects</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant mt-3">Everyone who participates in the Oak Seed Executive Leadership Course is helped, during the six-month duration of the course, to write a project proposal that expresses the burden they have for one of the spheres of influence in society.</p>
+          </div>
+          <div id="project-filters" class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-filter="all" aria-pressed="true" class="project-filter-btn btn-tactile px-4 py-1.5 border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-md">All Spheres</button>
+            <button type="button" data-filter="Business" aria-pressed="false" class="project-filter-btn btn-tactile px-4 py-1.5 border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md">Business</button>
+            <button type="button" data-filter="Governance" aria-pressed="false" class="project-filter-btn btn-tactile px-4 py-1.5 border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md">Governance</button>
+            <button type="button" data-filter="Education" aria-pressed="false" class="project-filter-btn btn-tactile px-4 py-1.5 border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md">Education</button>
+          </div>
+        </div>
+
+        <!-- Orbit -->
+        <div id="orbit-stage" class="orbit-stage">
+          <div class="orbit-ring"></div>
+          <div class="orbit-dash"></div>
+
+          <button type="button" data-orb-idx="0" data-sphere="Business" class="orbit-orb skeuo-orb" style="left: 50%; top: 10%;">
+            <span class="orbit-label text-light-secondary">Business</span>
+            <span class="orbit-name">Air Save LTD</span>
+          </button>
+          <button type="button" data-orb-idx="1" data-sphere="Governance" class="orbit-orb skeuo-orb" style="left: 88.04%; top: 37.64%;">
+            <span class="orbit-label text-light-primary">Governance</span>
+            <span class="orbit-name">Law Mentoring</span>
+          </button>
+          <button type="button" data-orb-idx="2" data-sphere="Business" class="orbit-orb skeuo-orb" style="left: 73.51%; top: 82.36%;">
+            <span class="orbit-label text-light-secondary">Business</span>
+            <span class="orbit-name">P-Save Project</span>
+          </button>
+          <button type="button" data-orb-idx="3" data-sphere="Education" class="orbit-orb skeuo-orb-active" style="left: 26.49%; top: 82.36%;">
+            <span class="orbit-label text-light-tertiary">Education</span>
+            <span class="orbit-name">Victorious Ed.</span>
+          </button>
+          <button type="button" data-orb-idx="4" data-sphere="Education" class="orbit-orb skeuo-orb" style="left: 11.96%; top: 37.64%;">
+            <span class="orbit-label text-light-tertiary">Education</span>
+            <span class="orbit-name">Imagine Me</span>
+          </button>
+
+          <svg viewBox="0 0 100 100" class="orbit-loader" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#E5E1E9" stroke-width="2"></circle>
+            <circle id="orbit-progress" cx="50" cy="50" r="48" fill="none" stroke="#180D63" stroke-width="2" stroke-dasharray="301.59" stroke-dashoffset="301.59" transform="rotate(-90 50 50)"></circle>
+          </svg>
+
+          <article class="orbit-core skeuo-core rounded-full border-2 border-light-on-surface flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2 p-[12%]">
+            <span id="orb-code" class="px-2 py-0.5 bg-light-secondary-container text-light-on-secondary-container font-label text-[9px] sm:text-label-sm uppercase">PRJ-04 // Education</span>
+            <h3 id="orb-title" class="font-headline text-[13px] sm:text-headline-sm text-light-primary leading-tight">Victorious Education Services</h3>
+            <p id="orb-body" class="hidden sm:block font-body text-body-md text-light-on-surface-variant text-pretty">Started in 1999 as a Kindergarten with 30 children and 3 staff members, growing into a values-driven primary and secondary learning network.</p>
+            <p id="orb-author" class="font-label text-[10px] sm:text-label-md text-light-on-surface pt-1.5 border-t-2 border-light-on-surface">Education by Dr. Barbara Ofwono Buyondo</p>
+            <button id="orbit-toggle-btn" type="button" aria-pressed="false" aria-label="Pause orbit" title="Pause orbit" class="btn-tactile mt-1 inline-flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 border-2 border-light-on-surface bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary">
+              <span id="orbit-toggle-icon" class="material-symbols-outlined text-base sm:text-lg" aria-hidden="true">pause</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses & blog -->
+    <section id="courses" class="bg-light-surface-container-low py-12 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 flex flex-col">
+          <article class="flex-1 flex flex-col border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow overflow-hidden">
+            <div class="px-6 py-3 bg-light-primary text-light-on-primary border-b-2 border-light-on-surface flex flex-wrap items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase">PROGRAM // OAKSEED FELLOWSHIP</span>
+              <span class="font-label text-label-sm uppercase text-light-secondary-container">Flagship 6-Month Fellowship</span>
+            </div>
+            <div class="h-56 sm:h-72 lg:h-80 border-b-2 border-light-on-surface">
+              <div class="mock mock-slate"><span class="text-xl">Executive Command Amphitheater</span><small>mock image</small></div>
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <h2 class="font-headline text-headline-sm text-light-primary">The Oakseed Executive Leadership Course</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Equipping senior professionals, public servants, and entrepreneurs with ethical frameworks and a concrete societal transformation project.</p>
+              </div>
+              <a href="#oakseed-details" class="btn-tactile shrink-0 inline-flex items-center justify-center px-5 py-3 border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-lg">Explore Course</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="blog" class="lg:col-span-5 flex flex-col">
+          <article class="flex-1 flex flex-col justify-between border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow overflow-hidden">
+            <div class="px-6 py-3 bg-light-secondary-container text-light-on-secondary-container border-b-2 border-light-on-surface">
+              <span class="font-label text-label-sm uppercase">DISPATCH // FROM THE BLOG</span>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-1 gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="font-label text-label-md text-light-secondary uppercase">Featured Essay</span>
+                <h2 class="font-headline text-headline-sm text-light-primary">Dangers Looming On The Horizon</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">While being optimistic about the next 50 years of Uganda, it is prudent to explore what could happen if we do not wake up to the realities that we are facing as a nation today.</p>
+              </div>
+              <div class="flex flex-col gap-3 pt-4 border-t-2 border-light-on-surface">
+                <a href="#blog-eagle-air" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">› The distinct change in the engine sound of the huge new Ugandan “Eagle Air” plane...</a>
+                <a href="#blog-followup" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">› As a follow up to my previous article I felt it was imperative that I...</a>
+                <a href="#blog-dangers" class="btn-tactile mt-2 inline-flex items-center gap-2 w-fit px-5 py-2.5 border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-lg">Read More →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface py-14 border-t-2 border-light-on-surface">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="flex flex-col gap-3">
+        <h3 class="font-headline text-title-lg">About Us</h3>
+        <p class="font-body text-body-md opacity-80">The Institute for National Transformation (INT) was formed in Nigeria in November 2005 and registered as a non-profit company in November 2007. It was registered in Uganda as a non-governmental organization in November 2008. The INT mandate is to develop leaders with the mindset to transform their organizations, communities and nations.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h3 class="font-headline text-title-lg">From the Blog</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#blog-dangers" class="font-body text-body-md opacity-80 hover:opacity-100">While being optimistic about the next 50 years of Uganda, it is prudent to explore...</a></li>
+          <li><a href="#blog-eagle-air" class="font-body text-body-md opacity-80 hover:opacity-100">The distinct change in the engine sound of the huge new Ugandan “Eagle Air” plane...</a></li>
+          <li><a href="#blog-followup" class="font-body text-body-md opacity-80 hover:opacity-100">As a follow up to my previous article I felt it was imperative that I...</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h3 class="font-headline text-title-lg">Contact Us</h3>
+        <p class="font-body text-body-md">Institute for National Transformation</p>
+        <p class="font-body text-body-md opacity-80 tabular-nums">Telephone: +256 782 887655 / +256 780 267 541 / +256 700 637 652</p>
+        <p class="font-body text-body-md opacity-80">Email: intuganda@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reflection modal -->
+  <div id="reflection-modal" role="dialog" aria-modal="true" aria-labelledby="modal-alumni-name" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-light-on-surface/65">
+    <div id="reflection-modal-panel" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto border-2 border-light-on-surface bg-light-surface-container-lowest brutal-shadow">
       <div class="bg-light-primary text-light-on-primary px-6 py-3.5 border-b-2 border-light-on-surface flex items-center justify-between gap-4">
-        <span id="modal-alumni-code" class="font-label text-label-sm uppercase text-light-secondary-container" data-design-text-token="label-sm">01 // GOVERNANCE</span>
-        <button id="modal-close-btn" type="button" aria-label="Close reflection" class="btn-tactile inline-flex items-center justify-center w-8 h-8 rounded-none border border-light-on-primary bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-light-on-surface">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        <span id="modal-alumni-code" class="font-label text-label-sm uppercase text-light-secondary-container"></span>
+        <button id="modal-close-btn" type="button" aria-label="Close reflection" class="btn-tactile inline-flex items-center justify-center w-8 h-8 border border-light-on-primary bg-light-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
-
       <div class="p-6 sm:p-8 flex flex-col gap-5">
         <div class="flex items-center gap-4">
-          <div id="modal-alumni-avatar" class="w-16 h-16 rounded-none border-2 border-light-on-surface overflow-hidden shrink-0 flex items-center justify-center bg-light-secondary-container text-light-on-secondary-container font-headline text-title-lg"></div>
+          <div id="modal-alumni-avatar" class="w-16 h-16 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0"></div>
           <div class="flex flex-col gap-1.5">
-            <h3 id="modal-alumni-name" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Professor Vincent Anigbogu</h3>
+            <h3 id="modal-alumni-name" class="font-headline text-headline-sm text-light-on-surface"></h3>
             <div class="flex flex-wrap items-center gap-2">
-              <span id="modal-alumni-class" class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Class 1</span>
-              <span id="modal-alumni-sphere" class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Governance</span>
+              <span id="modal-alumni-class" class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low font-label text-label-sm"></span>
+              <span id="modal-alumni-sphere" class="px-2.5 py-0.5 rounded-full border border-light-on-surface font-label text-label-sm"></span>
             </div>
           </div>
         </div>
-
-        <blockquote id="modal-alumni-quote" class="border-l-4 border-light-secondary-container pl-4 font-body text-body-lg text-light-primary" data-design-text-token="body-lg"></blockquote>
-
-        <div id="modal-alumni-extended" class="flex flex-col gap-3 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></div>
-
+        <blockquote id="modal-alumni-quote" class="border-l-4 border-light-secondary-container pl-4 font-body text-body-lg text-light-primary"></blockquote>
+        <div id="modal-alumni-extended" class="flex flex-col gap-3 font-body text-body-md text-light-on-surface-variant"></div>
         <div class="pt-4 border-t-2 border-light-on-surface flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
-            <button id="modal-prev-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">← Previous</button>
-            <button id="modal-next-btn" type="button" class="btn-tactile px-3.5 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Next →</button>
+            <button id="modal-prev-btn" type="button" class="btn-tactile px-3.5 py-1.5 border-2 border-light-on-surface bg-light-surface-container-low hover:bg-light-secondary-container font-label text-label-md">← Previous</button>
+            <button id="modal-next-btn" type="button" class="btn-tactile px-3.5 py-1.5 border-2 border-light-on-surface bg-light-surface-container-low hover:bg-light-secondary-container font-label text-label-md">Next →</button>
           </div>
-          <button id="modal-done-btn" type="button" class="btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Close</button>
+          <button id="modal-done-btn" type="button" class="btn-tactile px-4 py-1.5 border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script data-stitch-original-script="bebe7e4ac74d3848===../../images/alumni_vincent.jpg|||d410b6cbdfdbbfa7===../../images/alumni_ephraim.jpg|||fe09ad214ea0f11c===../../images/alumni_phyllis.jpg">
+  <script>
     (function () {
+      /* ---------- Data ---------- */
+      const heroSpheres = [
+        { tag: 'Sphere Spotlight · Education', title: 'Transformation in the education sphere', body: 'Quality education, beginning with primary education, is fundamental to endow individuals with the capacity to successfully pursue their private goals while contributing to national transformation.' },
+        { tag: 'Sphere Spotlight · Governance', title: 'Ethical leadership in public governance', body: 'Developing principled civic leaders who champion accountability, institutional integrity, and servant-hearted public administration across Uganda.' },
+        { tag: 'Sphere Spotlight · Business', title: 'Values-driven enterprise and financial inclusion', body: 'Equipping entrepreneurs and executives to build sustainable businesses and microfinance initiatives that uplift communities.' }
+      ];
+
+      const alumni = [
+        { code: '01 // GOVERNANCE', name: 'Professor Vincent Anigbogu', initials: 'VA', cls: 'Class 1', sphere: 'Governance', pill: 'bg-light-primary text-light-on-primary', avatar: 'bg-light-primary text-light-on-primary', text: 'text-light-primary',
+          quote: '“The name of the Institute was changed from Institute for Leadership and Management to Institute for National Transformation (INT) to reflect our deeper mandate for societal renewal.”',
+          extended: ['Across East and West Africa, we saw that technical management alone could not heal broken public institutions. Leaders needed an unshakeable moral compass—people willing to take personal responsibility rather than blame systems.', 'Through the Oakseed Executive Leadership Course, fellows confront the real bottlenecks in their spheres of influence and commit to measurable, values-driven initiatives that outlast any single administration.'] },
+        { code: '02 // BUSINESS', name: 'Ephraim', initials: 'EP', cls: 'Class 8', sphere: 'Business', pill: 'bg-light-secondary-container text-light-on-secondary-container', avatar: 'bg-light-secondary-container text-light-on-secondary-container', text: 'text-light-secondary',
+          quote: '“I got to understand that I am an implementer and that I work best in situations in which I know my values anchor every strategic decision I make.”',
+          extended: ['Before joining the cohort, I treated strategy and personal conviction as two separate worlds. The six-month programme forced me to audit how my daily commercial decisions either build or erode trust.', 'Clarifying my personal leadership identity gave me the courage to turn down shortcuts, mentor younger managers, and build an enterprise that measures success by community uplift alongside profit.'] },
+        { code: '03 // MEDIA', name: 'Phyllis N. Katana', initials: 'PK', cls: 'Class 12', sphere: 'Media', pill: 'bg-light-tertiary-container text-light-on-tertiary-container', avatar: 'bg-light-tertiary-container text-light-on-tertiary-container', text: 'text-light-tertiary',
+          quote: '“As I engage with the programme, I learned that I am a solution-bearer in media. The burden is God-given, and the tools here equip us to act.”',
+          extended: ['Media often amplifies cynicism because outrage travels faster than solutions. At INT, I discovered how to frame investigative storytelling around constructive accountability rather than despair.', 'The cohort peer-review sessions sharpened my project proposal into a practical editorial framework that amplifies ethical civic voices across Uganda.'] },
+        { code: '04 // BUSINESS', name: 'Henry Damulira', initials: 'HD', cls: 'Class 15', sphere: 'Business', pill: 'bg-light-secondary-container text-light-on-secondary-container', avatar: 'bg-light-secondary-container text-light-on-secondary-container', text: 'text-light-secondary',
+          quote: '“Financial inclusion begins when communities trust both the platform and the people stewarding their savings for long-term resilience.”',
+          extended: ['Developing Air Save LTD during my Oakseed fellowship pushed me to design technology for real households—farmers, market vendors, and savings groups who had been excluded by traditional banking.', 'Every governance check we built into the digital platform came directly from the ethical stewardship modules we wrestled with in class.'] },
+        { code: '05 // GOVERNANCE', name: 'Daniel Ronald Ruhweza', initials: 'DR', cls: 'Class 11', sphere: 'Governance', pill: 'bg-light-primary text-light-on-primary', avatar: 'bg-light-primary text-light-on-primary', text: 'text-light-primary',
+          quote: '“The Oakseed fellowship challenged us to refocus young legal minds away from inward ambition toward principled civic stewardship.”',
+          extended: ['Mentoring first-year law students began as a burden I could no longer ignore: too many bright students entered legal practice seeing the profession only as a ladder for private gain.', 'With INT’s project-design coaching, that burden became a structured mentorship pipeline pairing students with ethical practitioners in public interest law.'] },
+        { code: '06 // EDUCATION', name: 'Dr. Barbara Ofwono Buyondo', initials: 'BB', cls: 'Class 5', sphere: 'Education', pill: 'bg-light-primary-container text-light-on-primary-container', avatar: 'bg-light-primary-container text-light-on-primary-container', text: 'text-light-primary',
+          quote: '“Values-driven education equips young Ugandans with both the character and the academic competence to rebuild lasting institutions.”',
+          extended: ['When Victorious Education Services started in 1999 with 30 children and 3 staff members, our vision was simple: excellence without compromise on character.', 'The Oakseed network connected us with fellow educators and governance leaders who helped scale that culture across primary and secondary campuses.'] },
+        { code: '07 // BUSINESS', name: 'Elijah Omagor', initials: 'EO', cls: 'Class 14', sphere: 'Business', pill: 'bg-light-secondary-container text-light-on-secondary-container', avatar: 'bg-light-secondary-container text-light-on-secondary-container', text: 'text-light-secondary',
+          quote: '“Microfinance rooted in integrity transforms entire rural households, turning everyday enterprise into sustainable community growth.”',
+          extended: ['Leading the P-Save Project taught me that capital without character training rarely breaks cycles of debt. Our borrowers needed transparent terms and practical business mentorship.', 'INT’s no-excuse leadership model helped our team build accountability circles that raised repayment rates while expanding household savings.'] },
+        { code: '08 // EDUCATION', name: 'Joan Mugenzi', initials: 'JM', cls: 'Class 3', sphere: 'Education', pill: 'bg-light-primary-container text-light-on-primary-container', avatar: 'bg-light-primary-container text-light-on-primary-container', text: 'text-light-primary',
+          quote: '“Mentoring youth with practical leadership frameworks turns passive potential into courageous, accountable community action.”',
+          extended: ['Imagine Me grew out of my conviction during the third intake in 2010 that young people do not lack talent—they lack intentional spaces that call out their purpose.', 'Seeing alumni of our youth cohorts step into school leadership and local enterprise proves that early character formation multiplies across generations.'] },
+        { code: '09 // MEDIA', name: 'Grace Nabakooza', initials: 'GN', cls: 'Class 19', sphere: 'Media', pill: 'bg-light-tertiary-container text-light-on-tertiary-container', avatar: 'bg-light-tertiary-container text-light-on-tertiary-container', text: 'text-light-tertiary',
+          quote: '“Truth-telling in public media requires moral courage anchored in a clear, no-excuse vision for national renewal.”',
+          extended: ['Joining Class 19 alongside practitioners from business, education, and governance broadened how I report on national development.', 'The fellowship reminded me that every broadcast or published piece either normalizes mediocrity or raises the standard for what Uganda can become.'] }
+      ];
+
       const projects = [
         { code: 'PRJ-01 // Business', sphere: 'Business', title: 'Air Save LTD', body: 'Financial inclusion (Enhancing Saving): developing a digital saving platform that links communities and promotes sustainable household savings.', author: 'Business by Henry Damulira' },
         { code: 'PRJ-02 // Governance', sphere: 'Governance', title: 'Mentoring first year law students', body: 'Aimed at refocusing the vision, passion, and energies of young student lawyers from inward-looking ambition toward principled civic leadership.', author: 'Governance by Daniel Ronald Ruhweza' },
@@ -718,25 +434,207 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { code: 'PRJ-05 // Education', sphere: 'Education', title: 'Imagine Me', body: 'Joan Mugenzi (third intake, 2010) sought practical ways to translate leadership principles into mentorship and youth empowerment.', author: 'Education by Joan Mugenzi' }
       ];
 
-      const orbitStage = document.getElementById('orbit-stage');
+      const $ = (id) => document.getElementById(id);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Hero slideshow ---------- */
+      const heroTrack = $('hero-track');
+      const heroDotsWrap = $('hero-dots');
+      const heroSection = $('home');
+      const HERO_DWELL = 5000;
+      let heroIdx = 0, heroElapsed = 0, heroHover = false, heroLast = performance.now();
+
+      heroSpheres.forEach(function (_, i) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Show sphere ' + (i + 1));
+        dot.className = 'hero-dot';
+        dot.innerHTML = '<span class="hero-dot-fill"></span>';
+        dot.addEventListener('click', function () { setHero(i); });
+        heroDotsWrap.appendChild(dot);
+      });
+      const heroDots = heroDotsWrap.querySelectorAll('.hero-dot');
+
+      function setHero(idx) {
+        const len = heroSpheres.length;
+        heroIdx = ((idx % len) + len) % len;
+        heroElapsed = 0;
+        heroTrack.style.transform = 'translateX(-' + (heroIdx * 100 / 3) + '%)';
+        const item = heroSpheres[heroIdx];
+        const readout = $('hero-readout');
+        readout.style.opacity = '0.35';
+        setTimeout(function () {
+          $('hero-sphere-tag').textContent = item.tag;
+          $('hero-sphere-title').textContent = item.title;
+          $('hero-sphere-body').textContent = item.body;
+          readout.style.opacity = '1';
+        }, 140);
+        heroDots.forEach(function (d, i) {
+          d.classList.toggle('is-active', i === heroIdx);
+          d.querySelector('.hero-dot-fill').style.width = i < heroIdx ? '100%' : '0%';
+        });
+      }
+
+      $('hero-prev-btn').addEventListener('click', function () { setHero(heroIdx - 1); });
+      $('hero-next-btn').addEventListener('click', function () { setHero(heroIdx + 1); });
+      heroSection.addEventListener('mouseenter', function () { heroHover = true; });
+      heroSection.addEventListener('mouseleave', function () { heroHover = false; });
+
+      function tickHero(now) {
+        const dt = now - heroLast;
+        heroLast = now;
+        if (!heroHover && !reduceMotion) {
+          heroElapsed += dt;
+          if (heroElapsed >= HERO_DWELL) {
+            setHero(heroIdx + 1);
+          } else {
+            const fill = heroDots[heroIdx].querySelector('.hero-dot-fill');
+            fill.style.width = Math.min(100, (heroElapsed / HERO_DWELL) * 100).toFixed(1) + '%';
+          }
+        }
+        requestAnimationFrame(tickHero);
+      }
+      setHero(0);
+      requestAnimationFrame(tickHero);
+
+      /* ---------- Alumni carousel ---------- */
+      const alumniTrack = $('alumni-track');
+      const seekerWrap = $('alumni-seekers');
+      const ALUMNI_PAGES = Math.ceil(alumni.length / 3);
+      const ALUMNI_DWELL = 6000;
+      let alumniPage = 0, alumniElapsed = 0, alumniHover = false, alumniLast = performance.now();
+
+      for (let p = 0; p < ALUMNI_PAGES; p++) {
+        const page = document.createElement('div');
+        page.className = 'alumni-page grid grid-cols-1 md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-light-on-surface bg-light-surface-container-lowest';
+        alumni.slice(p * 3, p * 3 + 3).forEach(function (a, j) {
+          const idx = p * 3 + j;
+          const card = document.createElement('article');
+          card.className = 'group p-6 lg:p-8 flex flex-col justify-between gap-6 hover:bg-light-surface-container-low transition-colors';
+          card.innerHTML =
+            '<div class="flex flex-col gap-4">' +
+              '<span class="font-label text-label-sm uppercase ' + a.text + '">' + a.code + '</span>' +
+              '<div class="flex items-center gap-4">' +
+                '<div class="w-14 h-14 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0 ' + a.avatar + '" aria-hidden="true">' + a.initials + '</div>' +
+                '<div class="flex flex-col gap-1.5 min-w-0">' +
+                  '<h3 class="font-headline text-title-lg text-light-on-surface">' + a.name + '</h3>' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="px-2.5 py-0.5 rounded-full border border-light-on-surface bg-light-surface-container-low font-label text-label-sm">' + a.cls + '</span>' +
+                    '<span class="px-2.5 py-0.5 rounded-full border border-light-on-surface font-label text-label-sm ' + a.pill + '">' + a.sphere + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant">' + a.quote + '</p>' +
+            '</div>' +
+            '<button type="button" data-reflection="' + idx + '" class="read-reflection-btn btn-tactile self-start px-3 py-1.5 border-2 border-light-on-surface bg-light-surface-container-low text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md">Read full reflection →</button>';
+          page.appendChild(card);
+        });
+        alumniTrack.appendChild(page);
+
+        const seeker = document.createElement('button');
+        seeker.type = 'button';
+        seeker.setAttribute('aria-label', 'Show alumni group ' + (p + 1) + ' of ' + ALUMNI_PAGES);
+        seeker.className = 'alumni-seeker btn-tactile';
+        seeker.innerHTML = '<span class="alumni-seeker-fill"></span>';
+        seeker.addEventListener('click', function () { setAlumni(p); });
+        seekerWrap.appendChild(seeker);
+      }
+      const seekers = seekerWrap.querySelectorAll('.alumni-seeker');
+      const seekerFills = seekerWrap.querySelectorAll('.alumni-seeker-fill');
+
+      function setAlumni(p) {
+        alumniPage = ((p % ALUMNI_PAGES) + ALUMNI_PAGES) % ALUMNI_PAGES;
+        alumniElapsed = 0;
+        alumniTrack.style.transform = 'translateX(-' + (alumniPage * 100 / ALUMNI_PAGES) + '%)';
+        $('alumni-page-indicator').textContent = '0' + (alumniPage + 1) + ' / 0' + ALUMNI_PAGES;
+        seekerFills.forEach(function (f, i) { f.style.width = i < alumniPage ? '100%' : '0%'; });
+      }
+
+      seekerWrap.querySelectorAll('.alumni-seeker').forEach(function (s, i) {
+        s.addEventListener('click', function () { setAlumni(i); });
+      });
+
+      const alumniSection = $('alumni-section');
+      alumniSection.addEventListener('mouseenter', function () { alumniHover = true; });
+      alumniSection.addEventListener('mouseleave', function () { alumniHover = false; });
+
+      function tickAlumni(now) {
+        const dt = now - alumniLast;
+        alumniLast = now;
+        if (!alumniHover && !reduceMotion && ALUMNI_PAGES > 1) {
+          alumniElapsed += dt;
+          if (alumniElapsed >= ALUMNI_DWELL) {
+            setAlumni(alumniPage + 1);
+          } else {
+            seekerFills[alumniPage].style.width = Math.min(100, (alumniElapsed / ALUMNI_DWELL) * 100).toFixed(1) + '%';
+          }
+        }
+        requestAnimationFrame(tickAlumni);
+      }
+      setAlumni(0);
+      requestAnimationFrame(tickAlumni);
+
+      /* ---------- Reflection modal ---------- */
+      const modal = $('reflection-modal');
+      let modalIdx = 0;
+
+      function renderModal(idx) {
+        const len = alumni.length;
+        modalIdx = ((idx % len) + len) % len;
+        const a = alumni[modalIdx];
+        $('modal-alumni-code').textContent = a.code;
+        $('modal-alumni-name').textContent = a.name;
+        $('modal-alumni-class').textContent = a.cls;
+        $('modal-alumni-sphere').textContent = a.sphere;
+        $('modal-alumni-sphere').className = 'px-2.5 py-0.5 rounded-full border border-light-on-surface font-label text-label-sm ' + a.pill;
+        const av = $('modal-alumni-avatar');
+        av.textContent = a.initials;
+        av.className = 'w-16 h-16 border-2 border-light-on-surface flex items-center justify-center font-headline text-title-lg shrink-0 ' + a.avatar;
+        $('modal-alumni-quote').textContent = a.quote;
+        const ext = $('modal-alumni-extended');
+        ext.innerHTML = '';
+        a.extended.forEach(function (t) {
+          const p = document.createElement('p');
+          p.textContent = t;
+          ext.appendChild(p);
+        });
+      }
+
+      function openModal(idx) {
+        renderModal(idx);
+        alumniHover = true;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        alumniHover = false;
+      }
+
+      alumniTrack.addEventListener('click', function (e) {
+        const btn = e.target.closest('.read-reflection-btn');
+        if (btn) openModal(parseInt(btn.getAttribute('data-reflection'), 10));
+      });
+      $('modal-close-btn').addEventListener('click', closeModal);
+      $('modal-done-btn').addEventListener('click', closeModal);
+      $('modal-prev-btn').addEventListener('click', function () { renderModal(modalIdx - 1); });
+      $('modal-next-btn').addEventListener('click', function () { renderModal(modalIdx + 1); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      /* ---------- Orbit ---------- */
       const orbs = document.querySelectorAll('.orbit-orb');
-      const codeEl = document.getElementById('orb-code');
-      const titleEl = document.getElementById('orb-title');
-      const bodyEl = document.getElementById('orb-body');
-      const authorEl = document.getElementById('orb-author');
-      const loaderRing = document.getElementById('radial-loader-ring');
-      const toggleBtn = document.getElementById('orbit-toggle-btn');
-      const toggleIcon = document.getElementById('orbit-toggle-icon');
-
+      const progressRing = $('orbit-progress');
+      const toggleBtn = $('orbit-toggle-btn');
+      const toggleIcon = $('orbit-toggle-icon');
       const CIRCUMFERENCE = 301.59;
-      const DWELL_MS = 5000;
-      let currentIdx = 0;
-      let currentFilter = 'all';
-      let isPaused = false;
-      let elapsedMs = 0;
-      let lastTick = performance.now();
+      const DWELL = 5000;
+      let currentIdx = 3, currentFilter = 'all', orbitPaused = false, orbitElapsed = 0, orbitLast = performance.now();
 
-      function getVisibleIndices() {
+      function visibleIndices() {
         const list = [];
         projects.forEach(function (p, i) {
           if (currentFilter === 'all' || p.sphere === currentFilter) list.push(i);
@@ -744,33 +642,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return list.length ? list : [0];
       }
 
+      function setProgress(ratio) {
+        progressRing.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - ratio));
+      }
+
       function selectOrb(idx) {
         const item = projects[idx];
         if (!item) return;
         currentIdx = idx;
-        elapsedMs = 0;
-        codeEl.textContent = item.code;
-        titleEl.textContent = item.title;
-        bodyEl.textContent = item.body;
-        authorEl.textContent = item.author;
-        orbs.forEach(function (orb, i) {
-          orb.classList.toggle('skeuo-orb-active', i === idx);
-          orb.classList.toggle('skeuo-orb', i !== idx);
+        orbitElapsed = 0;
+        $('orb-code').textContent = item.code;
+        $('orb-title').textContent = item.title;
+        $('orb-body').textContent = item.body;
+        $('orb-author').textContent = item.author;
+        orbs.forEach(function (orb) {
+          const active = parseInt(orb.getAttribute('data-orb-idx'), 10) === idx;
+          orb.classList.toggle('skeuo-orb-active', active);
+          orb.classList.toggle('skeuo-orb', !active);
         });
-        if (loaderRing) loaderRing.style.strokeDashoffset = String(CIRCUMFERENCE);
+        setProgress(0);
       }
 
-      function setPaused(paused) {
-        isPaused = paused;
-        toggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
-        toggleBtn.setAttribute('aria-label', isPaused ? 'Resume orbit' : 'Pause orbit');
-        toggleBtn.setAttribute('title', isPaused ? 'Resume orbit' : 'Pause orbit');
-        toggleIcon.textContent = isPaused ? 'play_arrow' : 'pause';
+      function setOrbitPaused(paused) {
+        orbitPaused = paused;
+        toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', paused ? 'Resume orbit' : 'Pause orbit');
+        toggleBtn.setAttribute('title', paused ? 'Resume orbit' : 'Pause orbit');
+        toggleIcon.textContent = paused ? 'play_arrow' : 'pause';
       }
 
-      toggleBtn.addEventListener('click', function () {
-        setPaused(!isPaused);
-      });
+      toggleBtn.addEventListener('click', function () { setOrbitPaused(!orbitPaused); });
 
       orbs.forEach(function (orb) {
         orb.addEventListener('click', function () {
@@ -778,393 +679,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      function tick(now) {
-        const dt = now - lastTick;
-        lastTick = now;
-        if (!isPaused) {
-          elapsedMs += dt;
-          if (elapsedMs >= DWELL_MS) {
-            const visible = getVisibleIndices();
-            const pos = visible.indexOf(currentIdx);
-            const nextIdx = visible[(pos + 1) % visible.length];
-            selectOrb(nextIdx);
-          } else if (loaderRing) {
-            const progress = elapsedMs / DWELL_MS;
-            loaderRing.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-
-      const filterButtons = document.querySelectorAll('.project-filter-btn');
-      filterButtons.forEach(function (btn) {
+      document.querySelectorAll('.project-filter-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           currentFilter = btn.getAttribute('data-filter');
-          filterButtons.forEach(function (b) {
-            const isSelected = b === btn;
-            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-            b.className = isSelected
-              ? 'project-filter-btn btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-primary text-light-on-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md'
-              : 'project-filter-btn btn-tactile px-4 py-1.5 rounded-none border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md';
+          document.querySelectorAll('.project-filter-btn').forEach(function (b) {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', on);
+            b.classList.toggle('text-light-on-primary', on);
+            b.classList.toggle('bg-light-surface-container-low', !on);
+            b.classList.toggle('text-light-on-surface', !on);
           });
-          let firstMatch = -1;
+          let first = -1;
           orbs.forEach(function (orb, i) {
             const match = currentFilter === 'all' || orb.getAttribute('data-sphere') === currentFilter;
-            orb.classList.toggle('opacity-30', !match);
-            if (match && firstMatch === -1) firstMatch = i;
+            orb.classList.toggle('is-dim', !match);
+            if (match && first === -1) first = parseInt(orb.getAttribute('data-orb-idx'), 10);
           });
-          if (firstMatch !== -1) selectOrb(firstMatch);
+          if (first !== -1) selectOrb(first);
         });
       });
 
-      const heroSection = document.getElementById('home');
-      const heroSlideTrack = document.getElementById('hero-slide-track');
-      const heroReadout = document.getElementById('hero-sphere-readout');
-      const heroPrevBtn = document.getElementById('hero-prev-btn');
-      const heroNextBtn = document.getElementById('hero-next-btn');
-      const spheres = [
-        { tag: 'Sphere Spotlight · Education', title: 'Transformation in the education sphere', body: 'Quality education, beginning with primary education, is fundamental to endow individuals with the capacity to successfully pursue their private goals while contributing to national transformation.' },
-        { tag: 'Sphere Spotlight · Governance', title: 'Ethical leadership in public governance', body: 'Developing principled civic leaders who champion accountability, institutional integrity, and servant-hearted public administration across Uganda.' },
-        { tag: 'Sphere Spotlight · Business', title: 'Values-driven enterprise and financial inclusion', body: 'Equipping entrepreneurs and executives to build sustainable businesses and microfinance initiatives that uplift communities.' }
-      ];
-      const dots = document.querySelectorAll('.sphere-dot');
-      const dotFills = document.querySelectorAll('.hero-dot-fill');
-      const tagEl = document.getElementById('hero-sphere-tag');
-      const heroTitleEl = document.getElementById('hero-sphere-title');
-      const heroBodyEl = document.getElementById('hero-sphere-body');
-      const HERO_DWELL_MS = 5000;
-      let heroIdx = 0;
-      let heroElapsed = 0;
-      let heroHoverPaused = false;
-      let heroLastTick = performance.now();
-
-      function setHeroSlide(idx) {
-        const len = spheres.length;
-        heroIdx = ((idx % len) + len) % len;
-        heroElapsed = 0;
-        const item = spheres[heroIdx];
-        if (heroSlideTrack) {
-          heroSlideTrack.style.transform = 'translateX(-' + (heroIdx * 100) + '%)';
-        }
-        if (heroReadout) {
-          heroReadout.style.opacity = '0.35';
-          setTimeout(function () {
-            tagEl.textContent = item.tag;
-            heroTitleEl.textContent = item.title;
-            heroBodyEl.textContent = item.body;
-            heroReadout.style.opacity = '1';
-          }, 140);
-        } else {
-          tagEl.textContent = item.tag;
-          heroTitleEl.textContent = item.title;
-          heroBodyEl.textContent = item.body;
-        }
-        dots.forEach(function (d, i) {
-          d.className = i === heroIdx
-            ? 'sphere-dot btn-tactile relative w-12 h-3 rounded-none border border-light-on-surface bg-light-on-primary/25 overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
-            : 'sphere-dot btn-tactile relative w-4 h-3 rounded-none border border-light-on-primary/70 bg-light-on-primary/25 hover:bg-light-secondary-container/60 overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
-        });
-        dotFills.forEach(function (fill, i) {
-          fill.style.width = i < heroIdx ? '100%' : '0%';
-        });
-      }
-
-      dots.forEach(function (dot) {
-        dot.addEventListener('click', function () {
-          setHeroSlide(parseInt(dot.getAttribute('data-sphere-idx'), 10));
-        });
-      });
-      if (heroPrevBtn) heroPrevBtn.addEventListener('click', function () { setHeroSlide(heroIdx - 1); });
-      if (heroNextBtn) heroNextBtn.addEventListener('click', function () { setHeroSlide(heroIdx + 1); });
-      if (heroSection) {
-        heroSection.addEventListener('mouseenter', function () { heroHoverPaused = true; });
-        heroSection.addEventListener('mouseleave', function () { heroHoverPaused = false; });
-      }
-
-      function tickHero(now) {
-        const dt = now - heroLastTick;
-        heroLastTick = now;
-        if (!heroHoverPaused) {
-          heroElapsed += dt;
-          if (heroElapsed >= HERO_DWELL_MS) {
-            setHeroSlide(heroIdx + 1);
-          } else if (dotFills[heroIdx]) {
-            const pct = Math.min(100, (heroElapsed / HERO_DWELL_MS) * 100);
-            dotFills[heroIdx].style.width = pct.toFixed(1) + '%';
+      function tickOrbit(now) {
+        const dt = now - orbitLast;
+        orbitLast = now;
+        if (!orbitPaused && !reduceMotion) {
+          orbitElapsed += dt;
+          if (orbitElapsed >= DWELL) {
+            const visible = visibleIndices();
+            const pos = visible.indexOf(currentIdx);
+            selectOrb(visible[(pos + 1) % visible.length]);
+          } else {
+            setProgress(orbitElapsed / DWELL);
           }
         }
-        requestAnimationFrame(tickHero);
+        requestAnimationFrame(tickOrbit);
       }
-      requestAnimationFrame(tickHero);
-      // Alumni 3-Card Eased Carousel & Seeker Loader
-      const alumniSection = document.getElementById('alumni-section');
-      const alumniTrack = document.getElementById('alumni-track');
-      const seekerBtns = document.querySelectorAll('.alumni-seeker-btn');
-      const seekerFills = document.querySelectorAll('.alumni-seeker-fill');
-      const alumniPageIndicator = document.getElementById('alumni-page-indicator');
-      const ALUMNI_PAGES = seekerBtns.length;
-      const ALUMNI_DWELL_MS = 6000;
-      let alumniPage = 0;
-      let alumniElapsed = 0;
-      let alumniHoverPaused = false;
-      let alumniLastTick = performance.now();
-
-      function setAlumniPage(pageIdx) {
-        alumniPage = ((pageIdx % ALUMNI_PAGES) + ALUMNI_PAGES) % ALUMNI_PAGES;
-        alumniElapsed = 0;
-        if (alumniTrack) {
-          alumniTrack.style.transform = 'translateX(-' + (alumniPage * 100) + '%)';
-        }
-        if (alumniPageIndicator) {
-          alumniPageIndicator.textContent = '0' + (alumniPage + 1) + ' / 0' + ALUMNI_PAGES;
-        }
-        seekerBtns.forEach(function (btn, i) {
-          btn.setAttribute('aria-selected', i === alumniPage ? 'true' : 'false');
-        });
-        seekerFills.forEach(function (fill, i) {
-          fill.style.width = i < alumniPage ? '100%' : '0%';
-        });
-      }
-
-      seekerBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const target = parseInt(btn.getAttribute('data-alumni-page'), 10);
-          setAlumniPage(target);
-        });
-      });
-
-      if (alumniSection) {
-        alumniSection.addEventListener('mouseenter', function () { alumniHoverPaused = true; });
-        alumniSection.addEventListener('mouseleave', function () { alumniHoverPaused = false; });
-      }
-
-      function tickAlumni(now) {
-        const dt = now - alumniLastTick;
-        alumniLastTick = now;
-        if (!alumniHoverPaused && ALUMNI_PAGES > 1) {
-          alumniElapsed += dt;
-          if (alumniElapsed >= ALUMNI_DWELL_MS) {
-            setAlumniPage((alumniPage + 1) % ALUMNI_PAGES);
-          } else if (seekerFills[alumniPage]) {
-            const pct = Math.min(100, (alumniElapsed / ALUMNI_DWELL_MS) * 100);
-            seekerFills[alumniPage].style.width = pct.toFixed(1) + '%';
-          }
-        }
-        requestAnimationFrame(tickAlumni);
-      }
-      requestAnimationFrame(tickAlumni);
-
-      // Eased Alumni Reflection Modal
-      const alumniReflections = [
-        {
-          code: '01 // GOVERNANCE',
-          name: 'Professor Vincent Anigbogu',
-          cls: 'Class 1',
-          sphere: 'Governance',
-          sphereClasses: 'bg-light-primary text-light-on-primary',
-          avatarImg: null,
-          initials: 'VA',
-          quote: '“The name of the Institute was changed from Institute for Leadership and Management to Institute for National Transformation (INT) to reflect our deeper mandate for societal renewal.”',
-          extended: [
-            'Across East and West Africa, we saw that technical management alone could not heal broken public institutions. Leaders needed an unshakeable moral compass—people willing to take personal responsibility rather than blame systems.',
-            'Through the Oakseed Executive Leadership Course, fellows confront the real bottlenecks in their spheres of influence and commit to measurable, values-driven initiatives that outlast any single administration.'
-          ]
-        },
-        {
-          code: '02 // BUSINESS',
-          name: 'Ephraim',
-          cls: 'Class 8',
-          sphere: 'Business',
-          sphereClasses: 'bg-light-secondary-container text-light-on-secondary-container',
-          avatarImg: null,
-          initials: 'EP',
-          quote: '“I got to understand that I am an implementer and that I work best in situations in which I know my values anchor every strategic decision I make.”',
-          extended: [
-            'Before joining the cohort, I treated strategy and personal conviction as two separate worlds. The six-month programme forced me to audit how my daily commercial decisions either build or erode trust.',
-            'Clarifying my personal leadership identity gave me the courage to turn down shortcuts, mentor younger managers, and build an enterprise that measures success by community uplift alongside profit.'
-          ]
-        },
-        {
-          code: '03 // MEDIA',
-          name: 'Phyllis N. Katana',
-          cls: 'Class 12',
-          sphere: 'Media',
-          sphereClasses: 'bg-light-tertiary-container text-light-on-tertiary-container',
-          avatarImg: null,
-          initials: 'PK',
-          quote: '“As I engage with the programme, I learned that I am a solution-bearer in media. The burden is God-given, and the tools here equip us to act.”',
-          extended: [
-            'Media often amplifies cynicism because outrage travels faster than solutions. At INT, I discovered how to frame investigative storytelling around constructive accountability rather than despair.',
-            'The cohort peer-review sessions sharpened my project proposal into a practical editorial framework that amplifies ethical civic voices across Uganda.'
-          ]
-        },
-        {
-          code: '04 // BUSINESS',
-          name: 'Henry Damulira',
-          cls: 'Class 15',
-          sphere: 'Business',
-          sphereClasses: 'bg-light-secondary-container text-light-on-secondary-container',
-          avatarImg: null,
-          initials: 'HD',
-          quote: '“Financial inclusion begins when communities trust both the platform and the people stewarding their savings for long-term resilience.”',
-          extended: [
-            'Developing Air Save LTD during my Oakseed fellowship pushed me to design technology for real households—farmers, market vendors, and savings groups who had been excluded by traditional banking.',
-            'Every governance check we built into the digital platform came directly from the ethical stewardship modules we wrestled with in class.'
-          ]
-        },
-        {
-          code: '05 // GOVERNANCE',
-          name: 'Daniel Ronald Ruhweza',
-          cls: 'Class 11',
-          sphere: 'Governance',
-          sphereClasses: 'bg-light-primary text-light-on-primary',
-          avatarImg: null,
-          initials: 'DR',
-          quote: '“The Oakseed fellowship challenged us to refocus young legal minds away from inward ambition toward principled civic stewardship.”',
-          extended: [
-            'Mentoring first-year law students began as a burden I could no longer ignore: too many bright students entered legal practice seeing the profession only as a ladder for private gain.',
-            'With INT’s project-design coaching, that burden became a structured mentorship pipeline pairing students with ethical practitioners in public interest law.'
-          ]
-        },
-        {
-          code: '06 // EDUCATION',
-          name: 'Dr. Barbara Ofwono Buyondo',
-          cls: 'Class 5',
-          sphere: 'Education',
-          sphereClasses: 'bg-light-primary-container text-light-on-primary-container',
-          avatarImg: null,
-          initials: 'BB',
-          quote: '“Values-driven education equips young Ugandans with both the character and the academic competence to rebuild lasting institutions.”',
-          extended: [
-            'When Victorious Education Services started in 1999 with 30 children and 3 staff members, our vision was simple: excellence without compromise on character.',
-            'The Oakseed network connected us with fellow educators and governance leaders who helped scale that culture across primary and secondary campuses.'
-          ]
-        },
-        {
-          code: '07 // BUSINESS',
-          name: 'Elijah Omagor',
-          cls: 'Class 14',
-          sphere: 'Business',
-          sphereClasses: 'bg-light-secondary-container text-light-on-secondary-container',
-          avatarImg: null,
-          initials: 'EO',
-          quote: '“Microfinance rooted in integrity transforms entire rural households, turning everyday enterprise into sustainable community growth.”',
-          extended: [
-            'Leading the P-Save Project taught me that capital without character training rarely breaks cycles of debt. Our borrowers needed transparent terms and practical business mentorship.',
-            'INT’s no-excuse leadership model helped our team build accountability circles that raised repayment rates while expanding household savings.'
-          ]
-        },
-        {
-          code: '08 // EDUCATION',
-          name: 'Joan Mugenzi',
-          cls: 'Class 3',
-          sphere: 'Education',
-          sphereClasses: 'bg-light-primary-container text-light-on-primary-container',
-          avatarImg: null,
-          initials: 'JM',
-          quote: '“Mentoring youth with practical leadership frameworks turns passive potential into courageous, accountable community action.”',
-          extended: [
-            'Imagine Me grew out of my conviction during the third intake in 2010 that young people do not lack talent—they lack intentional spaces that call out their purpose.',
-            'Seeing alumni of our youth cohorts step into school leadership and local enterprise proves that early character formation multiplies across generations.'
-          ]
-        },
-        {
-          code: '09 // MEDIA',
-          name: 'Grace Nabakooza',
-          cls: 'Class 19',
-          sphere: 'Media',
-          sphereClasses: 'bg-light-tertiary-container text-light-on-tertiary-container',
-          avatarImg: null,
-          initials: 'GN',
-          quote: '“Truth-telling in public media requires moral courage anchored in a clear, no-excuse vision for national renewal.”',
-          extended: [
-            'Joining Class 19 alongside practitioners from business, education, and governance broadened how I report on national development.',
-            'The fellowship reminded me that every broadcast or published piece either normalizes mediocrity or raises the standard for what Uganda can become.'
-          ]
-        }
-      ];
-
-      const modal = document.getElementById('reflection-modal');
-      const modalCode = document.getElementById('modal-alumni-code');
-      const modalAvatar = document.getElementById('modal-alumni-avatar');
-      const modalName = document.getElementById('modal-alumni-name');
-      const modalClass = document.getElementById('modal-alumni-class');
-      const modalSphere = document.getElementById('modal-alumni-sphere');
-      const modalQuote = document.getElementById('modal-alumni-quote');
-      const modalExtended = document.getElementById('modal-alumni-extended');
-      const modalCloseBtn = document.getElementById('modal-close-btn');
-      const modalDoneBtn = document.getElementById('modal-done-btn');
-      const modalPrevBtn = document.getElementById('modal-prev-btn');
-      const modalNextBtn = document.getElementById('modal-next-btn');
-      const reflectionTriggers = document.querySelectorAll('.read-reflection-btn');
-      let activeModalIdx = 0;
-
-      function renderModal(idx) {
-        const len = alumniReflections.length;
-        activeModalIdx = ((idx % len) + len) % len;
-        const item = alumniReflections[activeModalIdx];
-        if (!item) return;
-        modalCode.textContent = item.code;
-        modalName.textContent = item.name;
-        modalClass.textContent = item.cls;
-        modalSphere.textContent = item.sphere;
-        modalSphere.className = 'px-2.5 py-0.5 rounded-full border border-light-on-surface font-label text-label-sm ' + item.sphereClasses;
-        modalQuote.textContent = item.quote;
-        modalExtended.innerHTML = '';
-        item.extended.forEach(function (para) {
-          const p = document.createElement('p');
-          p.textContent = para;
-          modalExtended.appendChild(p);
-        });
-        modalAvatar.innerHTML = '';
-        if (item.avatarImg) {
-          const img = document.createElement('img');
-          img.src = item.avatarImg;
-          img.alt = item.name;
-          img.className = 'w-full h-full object-cover';
-          modalAvatar.appendChild(img);
-        } else {
-          modalAvatar.textContent = item.initials;
-        }
-      }
-
-      function openReflectionModal(idx) {
-        renderModal(idx);
-        alumniHoverPaused = true;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-      }
-
-      function closeReflectionModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        alumniHoverPaused = false;
-      }
-
-      reflectionTriggers.forEach(function (trigger, i) {
-        trigger.addEventListener('click', function (e) {
-          e.preventDefault();
-          openReflectionModal(i);
-        });
-      });
-
-      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeReflectionModal);
-      if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeReflectionModal);
-      if (modalPrevBtn) modalPrevBtn.addEventListener('click', function () { renderModal(activeModalIdx - 1); });
-      if (modalNextBtn) modalNextBtn.addEventListener('click', function () { renderModal(activeModalIdx + 1); });
-      if (modal) {
-        modal.addEventListener('click', function (e) {
-          if (e.target === modal) closeReflectionModal();
-        });
-      }
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
-          closeReflectionModal();
-        }
-      });
+      selectOrb(currentIdx);
+      requestAnimationFrame(tickOrbit);
     })();
   </script>
-
-
-</body></html>
+</body>
+</html>
