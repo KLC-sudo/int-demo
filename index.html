@@ -136,12 +136,20 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-on-surface">
-    <div class="max-w-[1440px] mx-auto flex flex-wrap items-stretch justify-between">
-      <a href="#home" class="px-4 md:px-8 py-3 flex items-center lg:border-r-2 border-light-on-surface">
-        <img src="logo.jpg" alt="Institute for National Transformation" class="h-9 sm:h-10 w-auto max-w-[70vw] object-contain shrink-0">
+    <div class="max-w-[1440px] mx-auto relative flex items-center justify-center lg:justify-start">
+      <!-- Mobile: hamburger -->
+      <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu" class="lg:hidden absolute left-2 top-1/2 -translate-y-1/2 btn-tactile inline-flex items-center justify-center w-11 h-11 border-2 border-light-on-surface bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary">
+        <span id="nav-toggle-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
+      </button>
+
+      <!-- Logo: centred & prominent on mobile, left on desktop -->
+      <a href="#home" class="py-3 px-3 lg:px-8 flex items-center lg:border-r-2 border-light-on-surface">
+        <img src="logo.jpg" alt="Institute for National Transformation" class="h-12 sm:h-14 lg:h-10 w-auto max-w-[62vw] lg:max-w-[340px] object-contain">
       </a>
-      <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-between flex-1 gap-2 px-4 md:px-8 py-3">
-        <div class="flex flex-wrap items-center gap-1">
+
+      <!-- Desktop nav -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex flex-1 items-center justify-between gap-2 px-8 py-3">
+        <div class="flex items-center gap-1">
           <a href="#home" class="btn-tactile px-3 py-2 border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-md uppercase">Home</a>
           <a href="#about" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">About Us</a>
           <a href="#courses" class="btn-tactile px-3 py-2 hover:bg-light-surface-container-low font-label text-label-md uppercase">Courses</a>
@@ -152,6 +160,19 @@
         <a href="#oakseed" class="btn-tactile px-4 py-2 border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase">Oakseed</a>
       </nav>
     </div>
+
+    <!-- Mobile drop-down menu -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t-2 border-light-on-surface bg-light-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-col gap-2">
+        <a href="#home" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface bg-light-primary text-light-on-primary text-center font-label text-label-md uppercase">Home</a>
+        <a href="#about" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface text-center font-label text-label-md uppercase hover:bg-light-surface-container-low">About Us</a>
+        <a href="#courses" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface text-center font-label text-label-md uppercase hover:bg-light-surface-container-low">Courses</a>
+        <a href="#blog" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface text-center font-label text-label-md uppercase hover:bg-light-surface-container-low">Blog</a>
+        <a href="#newsletters" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface text-center font-label text-label-md uppercase hover:bg-light-surface-container-low">Newsletters</a>
+        <a href="#contact" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface text-center font-label text-label-md uppercase hover:bg-light-surface-container-low">Contact Us</a>
+        <a href="#oakseed" class="btn-tactile block px-3 py-2.5 border-2 border-light-on-surface bg-light-secondary-container text-light-on-secondary-container text-center font-label text-label-md uppercase">Oakseed</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -597,6 +618,25 @@
       }
       setAlumni(0);
       requestAnimationFrame(tickAlumni);
+
+      /* ---------- Mobile navigation ---------- */
+      const navToggle = $('nav-toggle');
+      const mobileNav = $('mobile-nav');
+      const navIcon = $('nav-toggle-icon');
+
+      function setNavOpen(open) {
+        mobileNav.classList.toggle('hidden', !open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        navIcon.textContent = open ? 'close' : 'menu';
+      }
+
+      navToggle.addEventListener('click', function () {
+        setNavOpen(mobileNav.classList.contains('hidden'));
+      });
+      mobileNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setNavOpen(false);
+      });
 
       /* ---------- Reflection modal ---------- */
       const modal = $('reflection-modal');
